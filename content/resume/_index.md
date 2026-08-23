@@ -35,7 +35,6 @@ Based in Yogyakarta, Indonesia · [harunsixsixfour@gmail.com](mailto:harunsixsix
 {{< timelineItem icon="wand-magic-sparkles" header="DataAnnotation" badge="May 2026 — present" subheader="Coders (Specialist) · Yogyakarta, ID" >}}
 <ul>
   <li>Refined and validated AI-generated code for correctness and performance.</li>
-  <li>Designed frontier-level benchmarking tasks used to train agentic AI models.</li>
   <li>Benchmarked multiple AI models against real-world software engineering challenges.</li>
 </ul>
 {{< /timelineItem >}}

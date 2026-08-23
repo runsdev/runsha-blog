@@ -8,7 +8,9 @@
 (function () {
   "use strict";
 
-  var SELECTOR = "article.article-link--card, .prose ol.list-none > li";
+  // Cards and timeline entries rise into view; h2 rules draw themselves in.
+  var SELECTOR =
+    "article.article-link--card, .prose ol.list-none > li, .prose h2";
   var MAX_STAGGER = 8; // cap so a long list does not end up with a huge delay
 
   function run() {

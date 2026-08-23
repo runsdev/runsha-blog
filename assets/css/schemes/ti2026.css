@@ -1,0 +1,49 @@
+/* TI 2026 x Age of Empires IV
+   Two references, one through-line: gold. Light mode is the parchment-and-
+   brocade side (TI 2026 Shanghai); dark mode is the midnight cartographic
+   side (AoE IV) — hence a neutral ramp that runs parchment at one end and
+   navy at the other. Original palette; no tournament or game art is used.
+
+   --color-neutral does double duty: it is the light-mode page background and
+   the dark-mode body text, which is why it is parchment rather than white. */
+:root {
+  --color-neutral: 246, 238, 220;
+
+  /* Parchment -> midnight navy. 700 is the panel surface, 800 the page
+     ground (tuned to the chart backdrop), 900 the light-mode body text. */
+  --color-neutral-50: 251, 246, 235;
+  --color-neutral-100: 244, 236, 217;
+  --color-neutral-200: 230, 217, 190;
+  --color-neutral-300: 200, 186, 158;
+  --color-neutral-400: 150, 146, 132;
+  --color-neutral-500: 104, 106, 104;
+  --color-neutral-600: 72, 80, 88;
+  --color-neutral-700: 30, 45, 63;
+  --color-neutral-800: 16, 31, 48;
+  --color-neutral-900: 16, 24, 34;
+
+  /* Antique gold. 600 is deliberately deep: it is the light-mode link colour
+     and needs 4.5:1 against parchment (measured 5.2:1). */
+  --color-primary-50: 253, 248, 233;
+  --color-primary-100: 250, 240, 206;
+  --color-primary-200: 243, 226, 162;
+  --color-primary-300: 231, 205, 118;
+  --color-primary-400: 214, 178, 86;
+  --color-primary-500: 186, 148, 58;
+  --color-primary-600: 128, 92, 24;
+  --color-primary-700: 104, 75, 22;
+  --color-primary-800: 82, 59, 20;
+  --color-primary-900: 62, 45, 17;
+
+  /* Cinnabar — the seal red of the reference material. */
+  --color-secondary-50: 252, 240, 236;
+  --color-secondary-100: 249, 222, 215;
+  --color-secondary-200: 240, 187, 176;
+  --color-secondary-300: 226, 141, 129;
+  --color-secondary-400: 201, 94, 83;
+  --color-secondary-500: 170, 58, 50;
+  --color-secondary-600: 140, 38, 38;
+  --color-secondary-700: 113, 31, 33;
+  --color-secondary-800: 90, 26, 28;
+  --color-secondary-900: 70, 21, 23;
+}

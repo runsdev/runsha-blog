@@ -1,0 +1,24 @@
+{{/* Reveal-on-scroll guard.
+
+     Runs before first paint so elements never flash in and then hide. It opts
+     the page in to the hidden starting state ONLY when the browser supports
+     IntersectionObserver and the visitor has not requested reduced motion —
+     the same two conditions the CSS checks.
+
+     The timeout is a failsafe: if assets/js/reveal.js fails to load, the class
+     is removed so content can never be left permanently invisible. */}}
+<script>
+  (function (d) {
+    try {
+      if (!("IntersectionObserver" in window)) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var r = d.documentElement;
+      r.classList.add("js-reveal");
+      setTimeout(function () {
+        if (!window.__revealReady) r.classList.remove("js-reveal");
+      }, 2500);
+    } catch (e) {
+      /* If anything above throws, the class is simply never added. */
+    }
+  })(document);
+</script>

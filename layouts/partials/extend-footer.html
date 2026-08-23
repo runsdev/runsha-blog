@@ -1,0 +1,10 @@
+{{/* Reveal-on-scroll behaviour. Minified, fingerprinted and given an SRI hash,
+     matching how the theme ships its own scripts. */}}
+{{ $alg := site.Params.fingerprintAlgorithm | default "sha512" }}
+{{ with resources.Get "js/reveal.js" }}
+  {{ $reveal := . | resources.Minify | resources.Fingerprint $alg }}
+  <script
+    defer
+    src="{{ $reveal.RelPermalink }}"
+    integrity="{{ $reveal.Data.Integrity }}"></script>
+{{ end }}

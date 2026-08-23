@@ -53,3 +53,65 @@ a[role="button"] {
     padding: 0.75rem 1rem;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Motion — Option A: native APIs only, no animation library.
+
+   Reveal-on-scroll is driven by assets/js/reveal.js (IntersectionObserver).
+   The hidden state below applies *only* when <html> carries `js-reveal`, which
+   the inline script in layouts/partials/extend-head.html adds — and only when
+   IntersectionObserver exists and the visitor has not asked for reduced motion.
+   So with JS off, an old browser, or reduced motion, everything is simply
+   visible and nothing here applies.
+   --------------------------------------------------------------------------- */
+
+/* Cross-document page transitions. Declared at top level, since @view-transition
+   is specified as a top-level at-rule; reduced motion is handled further down by
+   switching the ::view-transition-* animations off. Browsers without support
+   simply navigate normally. */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js-reveal article.article-link--card,
+  html.js-reveal .prose ol.list-none > li {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.55s cubic-bezier(0.22, 0.61, 0.36, 1),
+      transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+    /* Stagger within each group; assets/js/reveal.js sets --reveal-i. */
+    transition-delay: calc(var(--reveal-i, 0) * 65ms);
+  }
+
+  html.js-reveal article.article-link--card.is-revealed,
+  html.js-reveal .prose ol.list-none > li.is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Cards lift a little further once they have arrived. */
+  article.article-link--card {
+    transition-property: opacity, transform, box-shadow, border-color;
+  }
+
+  article.article-link--card:hover {
+    border-color: rgb(var(--color-primary-400));
+  }
+}
+
+/* Belt and braces: never leave content hidden for reduced-motion visitors. */
+@media (prefers-reduced-motion: reduce) {
+  html.js-reveal article.article-link--card,
+  html.js-reveal .prose ol.list-none > li {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

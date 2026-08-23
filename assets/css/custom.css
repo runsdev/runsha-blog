@@ -1,0 +1,55 @@
+/* Custom overrides layered on top of Blowfish.
+   Loaded automatically by the theme from assets/css/custom.css. */
+
+/* Slightly tighter, more readable measure for long-form prose. */
+.prose :where(p, li) {
+  text-wrap: pretty;
+}
+
+/* Stop headings breaking awkwardly on narrow screens. */
+.prose :where(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+
+/* Give project/post cards a bit of lift and a clear hover affordance. */
+article a > div,
+.card {
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+article a:hover > div {
+  transform: translateY(-2px);
+}
+
+/* Buttons sit better when several appear in a row. */
+a[role="button"] {
+  display: inline-block;
+  margin-block: 0.35rem;
+}
+
+/* Timeline entries read better with a touch more separation. */
+.prose ol > li > div > div:last-child {
+  backdrop-filter: saturate(1.05);
+}
+
+/* Keyword pills: a little breathing room between rows. */
+.prose .flex.flex-row.flex-wrap {
+  gap: 0.35rem 0;
+  margin-block: 0.75rem 1.25rem;
+}
+
+/* Print: make the resume page produce a sane PDF via the browser. */
+@media print {
+  a[role="button"],
+  .toc {
+    display: none !important;
+  }
+
+  .prose ol > li > div > div:last-child {
+    box-shadow: none !important;
+    border: 1px solid #ddd;
+    padding: 0.75rem 1rem;
+  }
+}

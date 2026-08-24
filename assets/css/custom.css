@@ -115,3 +115,359 @@ a[role="button"] {
     animation: none !important;
   }
 }
+
+/* ===========================================================================
+   TI 2026 — Shanghai styling
+   Parchment ground, antique gold rules, cinnabar accents. Ornament is kept to
+   the edges — headers, card frames, section rules — so prose columns stay
+   plain and readable. Palette lives in assets/css/schemes/ti2026.css.
+   Motifs are original geometry; no tournament artwork is reproduced.
+   =========================================================================== */
+
+/* -- Display face (self-hosted; no external font request) ------------------ */
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/cormorant-garamond-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --ti-rule: rgba(var(--color-primary-600), 0.38);
+  --ti-rule-strong: rgba(var(--color-primary-600), 0.62);
+}
+
+html.dark {
+  --ti-rule: rgba(var(--color-primary-400), 0.3);
+  --ti-rule-strong: rgba(var(--color-primary-400), 0.55);
+}
+
+/* -- Parchment ground ------------------------------------------------------ */
+/* Light mode: a non-repeating embroidery sampler. Every motif differs in
+   petal count, size, rotation and weight, so nothing tiles — laid out once
+   across the field rather than stamped from a repeating unit. */
+body {
+  background-image: url("/img/ti-embroidery.svg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+}
+
+/* Dark mode is the Age of Empires IV side: a midnight cartographic chart,
+   fixed so it reads as a backdrop the content moves over. */
+html.dark body {
+  background-image: url("/img/ti-chart-dark.svg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+}
+
+/* -- Display typography ---------------------------------------------------- */
+/* Only the largest headings take the serif; h3 and below stay sans so small
+   sizes remain legible. */
+h1,
+h2,
+.prose h1,
+.prose h2,
+.main-menu > a:first-child {
+  font-family: var(--font-display);
+  letter-spacing: 0.012em;
+}
+
+h1,
+.prose h1 {
+  font-weight: 600;
+}
+
+.main-menu > a:first-child {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: rgb(var(--color-primary-700));
+}
+
+html.dark .main-menu > a:first-child {
+  color: rgb(var(--color-primary-300));
+}
+
+/* Section rule with a small coin motif, echoing the brocade roundels. */
+.prose h2 {
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--ti-rule);
+  position: relative;
+}
+
+.prose h2::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -4px;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--ti-rule-strong);
+  border-radius: 50%;
+  background: rgb(var(--color-neutral));
+}
+
+html.dark .prose h2::after {
+  background: rgb(var(--color-neutral-800));
+}
+
+/* The lead paragraph carries the italic display face. */
+.lead {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.45rem;
+  line-height: 1.5;
+}
+
+.prose blockquote {
+  border-inline-start-color: var(--ti-rule-strong);
+  font-family: var(--font-display);
+  font-style: italic;
+}
+
+/* -- Header rule ----------------------------------------------------------- */
+#menu-wrapper,
+.main-menu {
+  border-bottom: 1px solid var(--ti-rule);
+}
+
+/* -- Cards: gold frame with cloud-bracket corners -------------------------- */
+article.article-link--card {
+  border-color: var(--ti-rule);
+  box-shadow: inset 0 0 0 1px rgba(var(--color-primary-500), 0.14);
+}
+
+article.article-link--card:hover {
+  border-color: var(--ti-rule-strong);
+  box-shadow:
+    inset 0 0 0 1px rgba(var(--color-primary-500), 0.3),
+    0 6px 22px -12px rgba(var(--color-primary-900), 0.55);
+}
+
+/* Corner filigree. Eight variants cycle across the grid so neighbouring
+   cards never carry the same spray; a nine-card grid repeats only once. */
+article.article-link--card {
+  --ti-corner: url("/img/ti-corner-1.svg");
+}
+article.article-link--card:nth-child(8n + 2) { --ti-corner: url("/img/ti-corner-2.svg"); }
+article.article-link--card:nth-child(8n + 3) { --ti-corner: url("/img/ti-corner-3.svg"); }
+article.article-link--card:nth-child(8n + 4) { --ti-corner: url("/img/ti-corner-4.svg"); }
+article.article-link--card:nth-child(8n + 5) { --ti-corner: url("/img/ti-corner-5.svg"); }
+article.article-link--card:nth-child(8n + 6) { --ti-corner: url("/img/ti-corner-6.svg"); }
+article.article-link--card:nth-child(8n + 7) { --ti-corner: url("/img/ti-corner-7.svg"); }
+article.article-link--card:nth-child(8n + 8) { --ti-corner: url("/img/ti-corner-8.svg"); }
+
+article.article-link--card::before,
+article.article-link--card::after {
+  content: "";
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  background: var(--ti-corner) no-repeat center / contain;
+  opacity: 0.75;
+  pointer-events: none;
+  z-index: 2;
+}
+
+article.article-link--card::before {
+  top: 4px;
+  inset-inline-start: 4px;
+}
+
+article.article-link--card::after {
+  bottom: 4px;
+  inset-inline-end: 4px;
+  transform: rotate(180deg);
+}
+
+/* The sprays stitch themselves in once as the card arrives — a one-shot
+   transition, not a loop. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js-reveal article.article-link--card::before,
+  html.js-reveal article.article-link--card::after {
+    opacity: 0;
+    transition:
+      opacity 0.7s ease 0.22s,
+      transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) 0.22s;
+  }
+
+  html.js-reveal article.article-link--card::before {
+    transform: scale(0.7) rotate(-16deg);
+  }
+
+  html.js-reveal article.article-link--card::after {
+    transform: rotate(164deg) scale(0.7);
+  }
+
+  html.js-reveal article.article-link--card.is-revealed::before {
+    opacity: 0.75;
+    transform: none;
+  }
+
+  html.js-reveal article.article-link--card.is-revealed::after {
+    opacity: 0.75;
+    transform: rotate(180deg);
+  }
+}
+
+/* -- Buttons: gold leaf, dark text ----------------------------------------- */
+a[role="button"] {
+  background: linear-gradient(
+    150deg,
+    rgb(var(--color-primary-300)),
+    rgb(var(--color-primary-500)) 55%,
+    rgb(var(--color-primary-700))
+  );
+  /* The theme sets `!text-neutral`, a Tailwind !important inside @layer
+     utilities — which beats an unlayered !important no matter the specificity.
+     So rather than fight the cascade, redefine the variable that rule reads. */
+  --color-neutral: 16, 24, 34;
+  border: 1px solid rgba(var(--color-primary-800), 0.55);
+  font-weight: 600;
+}
+
+a[role="button"]:hover {
+  background: linear-gradient(
+    150deg,
+    rgb(var(--color-primary-200)),
+    rgb(var(--color-primary-400)) 55%,
+    rgb(var(--color-primary-600))
+  );
+}
+
+/* -- Contrast repairs -------------------------------------------------------
+   The theme hardcodes light text on bg-primary-500 for keyword pills and the
+   timeline icon dot. That worked for a blue primary; on gold it measures about
+   2.6:1. Dark text on the same gold measures about 6.5:1 — and matches the
+   reference material, which sets dark type on gold throughout. Dark mode
+   already uses dark-on-gold and is left alone. */
+.prose .flex.flex-row.flex-wrap span.rounded-full,
+ol.list-none > li > div > div:first-child {
+  color: rgb(var(--color-neutral-900));
+}
+
+/* -- Cinnabar for the one accent that should not be gold ------------------- */
+mark,
+.prose mark {
+  background: rgba(var(--color-secondary-200), 0.55);
+  color: rgb(var(--color-neutral-900));
+}
+
+/* ===========================================================================
+   Age of Empires IV layer
+   The cartographic half of the design. Dark mode carries the chart backdrop,
+   panelled surfaces and gold hairlines; the small-caps serif navigation and
+   drawn-in section rules apply to both modes. Original geometry throughout —
+   no game art is used.
+   =========================================================================== */
+
+/* -- Navigation in small-caps serif, after the faction labels -------------- */
+.main-menu nav a span,
+#menu-mobile a span {
+  font-family: var(--font-display);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.09em;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* -- Panelled surfaces over the chart -------------------------------------- */
+html.dark .prose ol.list-none > li > div > div:last-child {
+  background-color: rgba(var(--color-neutral-700), 0.55);
+  border: 1px solid rgba(var(--color-primary-400), 0.16);
+}
+
+html.dark article.article-link--card {
+  background-color: rgba(var(--color-neutral-700), 0.5);
+}
+
+/* -- Section rules that draw themselves in --------------------------------- */
+/* The border moves to a pseudo-element so it can be animated; the coin motif
+   stays on ::after. */
+.prose h2 {
+  border-bottom: none;
+}
+
+.prose h2::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--ti-rule);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js-reveal .prose h2::before {
+    transform: scaleX(0);
+    transition: transform 0.75s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  html.js-reveal .prose h2::after {
+    opacity: 0;
+    transition: opacity 0.4s ease 0.5s;
+  }
+
+  html.js-reveal .prose h2.is-revealed::before {
+    transform: scaleX(1);
+  }
+
+  html.js-reveal .prose h2.is-revealed::after {
+    opacity: 1;
+  }
+}
+
+/* -- Drifting gold motes, as on the loading screen -------------------------
+   One fixed compositor layer moved with transform — no DOM nodes, no repaint.
+   Dark mode only, and never under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html.dark body::after {
+    content: "";
+    position: fixed;
+    left: -10%;
+    top: -10%;
+    width: 120%;
+    height: 120%;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(1.6px 1.6px at 12% 22%, rgba(226, 190, 108, 0.55), transparent 60%),
+      radial-gradient(1.4px 1.4px at 68% 14%, rgba(226, 190, 108, 0.42), transparent 60%),
+      radial-gradient(1.8px 1.8px at 84% 46%, rgba(226, 190, 108, 0.38), transparent 60%),
+      radial-gradient(1.3px 1.3px at 32% 63%, rgba(226, 190, 108, 0.45), transparent 60%),
+      radial-gradient(1.5px 1.5px at 55% 82%, rgba(226, 190, 108, 0.35), transparent 60%),
+      radial-gradient(1.2px 1.2px at 8% 88%, rgba(226, 190, 108, 0.4), transparent 60%),
+      radial-gradient(1.7px 1.7px at 91% 74%, rgba(226, 190, 108, 0.3), transparent 60%);
+    animation: ti-motes 78s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  @keyframes ti-motes {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-2.4%, -4.2%, 0);
+    }
+  }
+}

@@ -4,6 +4,7 @@ date: 2026-04-28
 weight: 10
 summary: "A GeoGuessr-style platform that turns Quran memorisation into a competitive, trackable skill — with an ELO rating against all 604 pages of the Mus-haf."
 tags: ["Next.js", "TypeScript", "Prisma", "OIDC", "Game"]
+featureimage: "img/home/quran.png"
 ---
 
 **April 2026 — present**

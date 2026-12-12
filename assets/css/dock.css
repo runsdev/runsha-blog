@@ -1,0 +1,783 @@
+/* "Dock" homepage. Loaded on the homepage only (layouts/partials/extend-head-uncached.html).
+
+   Everything is scoped under .dock. The look is light glass over a fixed dark
+   teal ground with fixed colours, so it is identical whatever appearance the
+   theme is in. Theme rules that could reach in (Tailwind reset, custom.css
+   h1/h2 fonts, a[role=button], html.dark body::after) are overridden below by
+   specificity: every selector here is at least .dock .x, and this sheet is not
+   inside a cascade layer.
+
+   Layout: without JavaScript every window is visible, stacked in normal flow
+   (the narrow layout). dock.js adds .is-js; from 62rem up that turns on the
+   absolutely positioned desktop stage. */
+
+/* -- Take the page out of the theme's boxed, tinted body ------------------- */
+body:has(.dock) {
+  height: auto;
+  min-height: 100vh;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: #1f3a4d;
+}
+body:has(.dock) > div:not(#the-top):not(.grow),
+body:has(.dock) #site-footer,
+body:has(.dock) #scroll-to-top,
+body:has(.dock) > div > footer {
+  display: none;
+}
+html.dark body:has(.dock)::after {
+  display: none;
+}
+
+/* -- Root ------------------------------------------------------------------ */
+.dock {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: #1f3a4d;
+  color: #15181d;
+  font-family: "Host Grotesk", "Segoe UI", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: normal;
+  text-align: left;
+  -webkit-text-size-adjust: 100%;
+}
+.dock *,
+.dock *::before,
+.dock *::after {
+  box-sizing: border-box;
+}
+.dock [hidden] {
+  display: none !important;
+}
+.dock a {
+  color: #0b4ea8;
+  text-underline-offset: 0.2em;
+}
+.dock a:focus-visible,
+.dock button:focus-visible {
+  outline: 3px solid #0b4ea8;
+  outline-offset: 2px;
+}
+.dock button {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  margin: 0;
+  border-radius: 0;
+}
+.dock h1,
+.dock h2,
+.dock h3 {
+  text-wrap: balance;
+  font-family: inherit;
+  font-style: normal;
+  color: #15181d;
+}
+.dock p,
+.dock li {
+  text-wrap: pretty;
+}
+.dock ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.dock li {
+  margin: 0;
+  padding: 0;
+}
+.dock p {
+  margin: 0;
+}
+
+/* -- Glass ----------------------------------------------------------------- */
+.dock .gl {
+  background: rgba(255, 255, 255, 0.84);
+  -webkit-backdrop-filter: blur(28px) saturate(1.7);
+  backdrop-filter: blur(28px) saturate(1.7);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .dock .gl {
+    background: #f4f5f7;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* -- Wallpaper ------------------------------------------------------------- */
+.dock .dock__bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* Picture wallpaper (params.dock.wallpaper; see layouts/partials/dock/wallpaper.html).
+   It is fixed to the viewport and anchored to its bottom edge, so the horizon
+   and the slope stay in view and only sky is cropped. On upright screens it
+   shifts right to keep the sun on the water in frame. The ground colour is
+   what shows before the picture loads. */
+.dock .dock__bg--pic {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100lvh;
+  background-color: #2b2a6b;
+  background-repeat: no-repeat;
+  background-position: 50% 100%;
+  background-size: cover;
+}
+.dock .dock__bg--noon {
+  background-color: #2f7fdc;
+}
+.dock .dock__bg--night {
+  background-color: #0b1238;
+}
+@media (orientation: portrait) {
+  .dock .dock__bg--pic {
+    background-position: 85% 100%;
+  }
+}
+/* The Marnie still looks down on a bay from a hill, with the horizon in its
+   upper third. It is held nearer its top edge, so a wide screen crops the
+   foreground trees and not the sky, and an upright screen centres on the bay. */
+.dock .dock__bg--marnie {
+  background-color: #4d8a55;
+  background-position: 50% 30%;
+}
+@media (orientation: portrait) {
+  .dock .dock__bg--marnie {
+    background-position: 62% 30%;
+  }
+}
+html:has(.dock__bg--marnie),
+body:has(.dock__bg--marnie) {
+  background-color: #1d4a2b;
+}
+html:has(.dock__bg--twilight),
+body:has(.dock__bg--twilight) {
+  background-color: #0b0c26;
+}
+html:has(.dock__bg--noon),
+body:has(.dock__bg--noon) {
+  background-color: #17603a;
+}
+html:has(.dock__bg--night),
+body:has(.dock__bg--night) {
+  background-color: #04060f;
+}
+@keyframes dock-drift {
+  from {
+    translate: -5% -7%;
+  }
+}
+.dock .dock__circle {
+  position: absolute;
+  border-radius: 50%;
+  animation: dock-drift var(--t) ease-in-out infinite alternate;
+}
+.dock .dock__circle--1 {
+  width: 30rem;
+  height: 30rem;
+  left: -7rem;
+  top: 9rem;
+  background: #f2a65a;
+  --t: 24s;
+}
+.dock .dock__circle--2 {
+  width: 19rem;
+  height: 19rem;
+  right: 9%;
+  top: -5rem;
+  background: #e4572e;
+  --t: 19s;
+}
+.dock .dock__circle--3 {
+  width: 24rem;
+  height: 24rem;
+  right: -6rem;
+  bottom: 1rem;
+  background: #76b5a0;
+  --t: 27s;
+}
+.dock .dock__circle--4 {
+  width: 11rem;
+  height: 11rem;
+  left: 36%;
+  bottom: 5rem;
+  background: #f3dfc1;
+  --t: 21s;
+}
+
+/* -- Menu bar -------------------------------------------------------------- */
+.dock .dock__bar {
+  position: sticky;
+  top: 0;
+  z-index: 70;
+  border-width: 0 0 1px;
+}
+.dock .dock__bar-in {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 3rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+}
+.dock .dock__brand,
+.dock .dock__nav a {
+  padding: 0.6rem 0;
+  color: #15181d;
+  text-decoration: none;
+}
+.dock .dock__brand {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.dock .dock__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+.dock .dock__nav a {
+  font-weight: 600;
+}
+
+/* -- Stage ----------------------------------------------------------------- */
+.dock .dock__wrap {
+  position: relative;
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 1.25rem clamp(1rem, 4vw, 3rem) 0;
+}
+.dock .dock__stage {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+}
+
+/* Window */
+@keyframes dock-zoom {
+  from {
+    opacity: 0;
+    transform: translateY(38%) scale(0.5);
+  }
+}
+.dock .dock__win {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 18px;
+  transform-origin: 50% 100%;
+  box-shadow: 0 18px 40px -26px rgba(0, 0, 0, 0.7);
+  transition: box-shadow 240ms ease;
+  animation: dock-zoom 480ms cubic-bezier(0.2, 1.15, 0.4, 1) both;
+}
+.dock .dock__win.is-off {
+  display: none;
+}
+.dock .dock__win.is-act {
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.85);
+}
+.dock .dock__sc {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.dock .dock__pad {
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+/* Desktop stage: only with JS, and only above the narrow breakpoint */
+@media not all and (max-width: 62rem) {
+  .dock.is-js .dock__stage {
+    display: block;
+    height: 46rem;
+  }
+  .dock.is-js .dock__win {
+    position: absolute;
+  }
+  .dock.is-js .dock__win--about {
+    left: 0;
+    top: 0;
+    width: 39%;
+    height: 100%;
+  }
+  /* Projects overlaps the right 3% of the stage that About occupies; keep the text clear of it. */
+  .dock.is-js .dock__win--about .dock__pad {
+    padding-right: calc(8% + clamp(1rem, 2.5vw, 1.5rem));
+  }
+  .dock.is-js .dock__win--projects {
+    left: 36%;
+    top: 2.5rem;
+    width: 64%;
+    height: calc(100% - 2.5rem);
+  }
+  .dock.is-js .dock__win--earlier {
+    left: 6%;
+    top: 3.5rem;
+    width: 54%;
+    max-height: 86%;
+  }
+  .dock.is-js .dock__win--writing {
+    left: 24%;
+    top: 9rem;
+    width: 48%;
+    max-height: 74%;
+  }
+  .dock.is-js .dock__win--links {
+    left: 13%;
+    top: 1.5rem;
+    width: 62%;
+    max-height: 94%;
+  }
+}
+
+/* Title bar */
+.dock .dock__tb {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  color: #454a54;
+}
+.dock .is-act > .dock__tb {
+  color: #15181d;
+}
+.dock .dock__close {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+}
+.dock:not(.is-js) .dock__close {
+  visibility: hidden;
+}
+.dock .dock__cd {
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: #6e7480;
+  transition: transform 160ms ease;
+}
+.dock .is-act .dock__cd {
+  background: #c7361b;
+}
+.dock .dock__close:hover > .dock__cd {
+  transform: scale(1.3);
+}
+.dock .dock__dot {
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: #6e7480;
+}
+.dock .dock__dot--2 {
+  margin-left: 0.6rem;
+}
+.dock .dock__title {
+  flex: 1;
+  margin: 0;
+  padding: 0 5.6rem 0 0;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: inherit;
+  letter-spacing: normal;
+  color: inherit;
+}
+
+/* -- About ----------------------------------------------------------------- */
+.dock .dock__h1 {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(3rem, 2rem + 4vw, 4.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+.dock .dock__lead {
+  margin: 0.8rem 0 0;
+  font-weight: 700;
+  font-size: clamp(1.1875rem, 1.05rem + 0.6vw, 1.4375rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+.dock .dock__about > p {
+  margin: 0.75rem 0 0;
+}
+.dock .dock__about > p:first-child {
+  margin-top: 1rem;
+}
+.dock .dock__about strong {
+  font-weight: 700;
+}
+/* The three buttons at the end of content/_index.md duplicate the menu bar. */
+.dock .dock__about a[role="button"],
+.dock .dock__about p:has(> a[role="button"]) {
+  display: none;
+}
+
+/* -- Projects -------------------------------------------------------------- */
+.dock .dock__pb {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media not all and (max-width: 62rem) {
+  .dock.is-js .dock__pb {
+    grid-template-columns: 11.5rem minmax(0, 1fr);
+  }
+}
+.dock .dock__pb > .dock__sc {
+  min-width: 0;
+}
+.dock .dock__side {
+  display: none;
+  padding: 0.6rem;
+  background: rgba(0, 0, 0, 0.06);
+}
+.dock.is-js .dock__side {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+}
+@media (max-width: 62rem) {
+  .dock.is-js .dock__side {
+    flex-direction: row;
+  }
+  .dock.is-js .dock__side > li {
+    flex: 1 1 9rem;
+  }
+}
+.dock .dock__side > li {
+  display: flex;
+}
+.dock .dock__sb {
+  flex: 1;
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 10px;
+  padding: 0.3rem 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  text-align: left;
+  font-weight: 600;
+  line-height: 1.2;
+  background: transparent;
+  color: #15181d;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+.dock .dock__sb:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+.dock .dock__sb.is-on,
+.dock .dock__sb.is-on:hover {
+  background: #0b4ea8;
+  color: #fff;
+}
+.dock .dock__num {
+  font-variant-numeric: tabular-nums;
+}
+.dock .dock__plist {
+  padding: 0.9rem 1.1rem;
+}
+.dock .dock__shown {
+  margin: 0 0 0.4rem;
+  color: #454a54;
+  font-size: 0.9375rem;
+}
+
+@keyframes dock-rowA {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+@keyframes dock-rowB {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+.dock .dock__rows--a > li {
+  animation: dock-rowA 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 30ms);
+}
+.dock .dock__rows--b > li {
+  animation: dock-rowB 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 30ms);
+}
+.dock .dock__row {
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  padding: 0.9rem 0 0.3rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+}
+.dock .dock__shot {
+  display: block;
+  flex: 0 0 9rem;
+  width: 9rem;
+  max-width: none;
+  height: 6.75rem;
+  object-fit: cover;
+  object-position: top left;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+.dock .dock__rbody {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+.dock .dock__meta {
+  color: #454a54;
+  font-size: 0.9375rem;
+}
+.dock .dock__h3 {
+  margin: 0.1rem 0 0;
+  font-weight: 800;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.dock .dock__desc {
+  margin: 0.3rem 0 0;
+}
+.dock .dock__stack {
+  margin: 0.3rem 0 0;
+}
+.dock .dock__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.1rem;
+}
+.dock .dock__act {
+  display: inline-block;
+  padding: 0.65rem 0;
+}
+.dock .dock__act--main {
+  font-weight: 700;
+}
+.dock .dock__note {
+  color: #454a54;
+}
+
+/* -- Earlier repositories --------------------------------------------------- */
+.dock .dock__intro {
+  margin: 0 0 0.5rem;
+  color: #454a54;
+}
+.dock .dock__list > li,
+.dock .dock__links > li {
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+.dock .dock__rw {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.5rem;
+  border-radius: 8px;
+  color: #15181d;
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+.dock .dock__rw:hover {
+  background: rgba(0, 0, 0, 0.07);
+}
+.dock .dock__strong {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* -- Writing --------------------------------------------------------------- */
+.dock .dock__meta--flush {
+  margin: 0;
+}
+.dock .dock__post {
+  margin: 0.2rem 0 0;
+  font-weight: 800;
+  font-size: clamp(1.5rem, 1.3rem + 1vw, 2.125rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.dock .dock__desc--post {
+  margin: 0.6rem 0 0;
+}
+.dock .dock__acts--post {
+  margin: 0.3rem 0 0;
+  gap: 0 1.25rem;
+}
+
+/* -- Links ----------------------------------------------------------------- */
+.dock .dock__mail a {
+  display: inline-block;
+  padding: 0.4rem 0;
+  font-weight: 800;
+  font-size: clamp(1.25rem, 1.1rem + 0.9vw, 1.75rem);
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.dock .dock__links {
+  margin: 0.5rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0 1.25rem;
+}
+.dock .dock__rw--block {
+  display: block;
+  padding: 0.55rem 0.5rem;
+}
+.dock .dock__label {
+  display: block;
+}
+
+/* -- Dock ------------------------------------------------------------------ */
+.dock .dock__dk {
+  position: sticky;
+  bottom: 1rem;
+  z-index: 60;
+  margin: 1.25rem auto 0;
+  width: max-content;
+  max-width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0.6rem 0.9rem 0.4rem;
+  border-radius: 26px;
+  box-shadow: 0 24px 50px -28px rgba(0, 0, 0, 0.8);
+}
+.dock:not(.is-js) .dock__dk {
+  display: none;
+}
+.dock .dock__dk > li {
+  margin: 0 0.3rem;
+  transform-origin: 50% 100%;
+  transition:
+    transform 240ms cubic-bezier(0.2, 0.9, 0.3, 1.3),
+    margin 240ms cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+.dock .dock__dk > li:hover {
+  transform: scale(1.34);
+  margin: 0 0.95rem;
+}
+.dock .dock__dk > li:hover + li,
+.dock .dock__dk > li:has(+ li:hover) {
+  transform: scale(1.15);
+  margin: 0 0.55rem;
+}
+.dock .dock__db {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  color: #15181d;
+}
+.dock .dock__ic {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 28%;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    0 10px 18px -10px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.dock .dock__ic svg {
+  display: block;
+  max-width: none;
+}
+@keyframes dock-hopA {
+  50% {
+    transform: translateY(-18px);
+  }
+}
+@keyframes dock-hopB {
+  50% {
+    transform: translateY(-18px);
+  }
+}
+.dock .dock__ic.ha {
+  animation: dock-hopA 520ms cubic-bezier(0.3, 0.6, 0.4, 1);
+}
+.dock .dock__ic.hb {
+  animation: dock-hopB 520ms cubic-bezier(0.3, 0.6, 0.4, 1);
+}
+.dock .dock__dlabel {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.dock .dock__dt {
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: #15181d;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+.dock .dock__dt.is-on {
+  opacity: 1;
+}
+
+/* -- Footer ---------------------------------------------------------------- */
+.dock .dock__foot {
+  padding: 1.25rem 0 1.5rem;
+  text-align: center;
+}
+.dock .dock__pill {
+  margin: 0;
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.55rem 1.3rem;
+  color: #454a54;
+  font-size: 0.9375rem;
+}
+/* The wallpaper's credit (params.dock.credits) sits on its own line inside the
+   pill. A pill that holds one is a rounded box, so the wrapped lines stay
+   clear of its ends. */
+.dock .dock__credit {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.8125rem;
+  text-wrap: balance;
+}
+.dock .dock__pill:has(.dock__credit) {
+  max-width: 100%;
+  border-radius: 1.25rem;
+  padding: 0.65rem 1.3rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock *,
+  .dock *::before,
+  .dock *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

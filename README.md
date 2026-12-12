@@ -1,6 +1,6 @@
 # runsha-blog
 
-Personal site and portfolio for Harun — [gh-blog.runsha.dev](https://gh-blog.runsha.dev)
+Personal site and portfolio for Harun — [runsha.dev](https://runsha.dev)
 
 Built with [Hugo](https://gohugo.io) and the [Blowfish](https://blowfish.page) theme.
 
@@ -34,6 +34,7 @@ content/             all site content
   posts/               blog posts        — one leaf bundle per post
   projects/            portfolio         — one leaf bundle per project, ordered by `weight`
   resume/              resume page
+  links/               every profile, live project and repository link
 assets/img/          images processed by Hugo (avatar, backgrounds)
 assets/css/custom.css  style overrides layered on top of the theme
 static/              copied verbatim to the site root (favicons, CNAME)

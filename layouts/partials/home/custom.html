@@ -1,0 +1,147 @@
+{{- /*
+  "Dock" homepage. Selected by params.homepage.layout = "custom".
+  Data: data/home.json (project list, earlier repositories, links).
+  From the site: name and tagline (front matter), About text (.Content),
+  menu bar (menus.main) and the newest post (posts section).
+*/ -}}
+{{ $home := site.Data.home }}
+{{ $projects := $home.projects }}
+{{ $total := len $projects }}
+{{ $postsPage := site.GetPage "/posts" }}
+{{ $latest := false }}
+{{ with first 1 (where site.RegularPages "Section" "posts") }}{{ $latest = index . 0 }}{{ end }}
+{{ $host := (urls.Parse site.BaseURL).Host }}
+{{ $icons := dict
+  "about" `<circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>`
+  "projects" `<rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect>`
+  "earlier" `<circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path>`
+  "writing" `<path d="M5 6h14M5 12h14M5 18h9"></path>`
+  "links" `<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path>`
+}}
+{{ $wins := slice
+  (dict "id" "about" "title" "About" "label" "About" "color" "#0B4EA8")
+  (dict "id" "projects" "title" "Projects" "label" "Projects" "color" "#B8401A")
+  (dict "id" "earlier" "title" "Earlier repositories" "label" "Earlier" "color" "#2F6654")
+  (dict "id" "writing" "title" "Writing" "label" "Writing" "color" "#8A5A00")
+  (dict "id" "links" "title" "Links" "label" "Links" "color" "#5A3E9E")
+}}
+<div class="dock" data-dock data-total="{{ $total }}">
+  {{ partial "dock/wallpaper.html" (dict "prefix" "dock") }}
+
+  <header class="gl dock__bar">
+    <div class="dock__bar-in">
+      <a class="dock__brand" href="{{ site.Home.RelPermalink }}">{{ $host }}</a>
+      <nav class="dock__nav" aria-label="Main">
+        {{ range site.Menus.main }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}
+      </nav>
+    </div>
+  </header>
+
+  <div class="dock__wrap">
+    <div class="dock__stage">
+
+      <section class="gl dock__win dock__win--about" data-win="about" aria-label="About window">
+        {{ partial "home/dock-titlebar.html" (dict "id" "about" "title" "About") }}
+        <div class="dock__sc dock__pad">
+          <h1 class="dock__h1">{{ .Title }}</h1>
+          <p class="dock__lead">{{ .Description }}</p>
+          <div class="dock__about">{{ .Content }}</div>
+        </div>
+      </section>
+
+      <section class="gl dock__win dock__win--projects is-act" data-win="projects" aria-label="Projects window">
+        {{ partial "home/dock-titlebar.html" (dict "id" "projects" "title" "Projects") }}
+        <div class="dock__pb">
+          <ul class="dock__side" aria-label="Kind of project">
+            <li><button type="button" class="dock__sb is-on" data-kind="all" aria-pressed="true"><span>All</span><span class="dock__num">{{ $total }}</span></button></li>
+            {{ range $home.kinds }}
+            <li><button type="button" class="dock__sb" data-kind="{{ .id }}" aria-pressed="false"><span>{{ .label }}</span><span class="dock__num">{{ len (where $projects "kind" .id) }}</span></button></li>
+            {{ end }}
+          </ul>
+          <div class="dock__sc dock__plist">
+            <p class="dock__shown" aria-live="polite" data-shown>All {{ $total }} projects, newest first</p>
+            {{ $kindLabels := dict }}
+            {{ range $home.kinds }}{{ $kindLabels = merge $kindLabels (dict .id .label) }}{{ end }}
+            <ul class="dock__rows dock__rows--a" data-rows>
+              {{ range $i, $p := $projects }}
+              <li class="dock__row" data-kind="{{ $p.kind }}" style="--i: {{ $i }}">
+                {{ with $p.image }}
+                  {{ with resources.Get (printf "img/home/%s" .) }}
+                    {{ $thumb := .Fill "432x324 TopLeft webp q80" }}
+                    <img class="dock__shot" src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $p.alt }}" loading="lazy" decoding="async">
+                  {{ end }}
+                {{ end }}
+                <div class="dock__rbody">
+                  <p class="dock__meta">{{ index $kindLabels $p.kind }}, {{ $p.meta }}</p>
+                  <h3 class="dock__h3">{{ $p.name }}</h3>
+                  <p class="dock__desc">{{ $p.description }}</p>
+                  <p class="dock__meta dock__stack">{{ $p.stack }}</p>
+                  <p class="dock__acts">
+                    {{ range $j, $l := $p.links }}<a class="dock__act{{ if eq $j 0 }} dock__act--main{{ end }}" href="{{ $l.href }}" target="_blank" rel="noopener">{{ $l.label }}</a>{{ end }}
+                    {{ with $p.note }}<span class="dock__act dock__note">{{ . }}</span>{{ end }}
+                  </p>
+                </div>
+              </li>
+              {{ end }}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="gl dock__win dock__win--earlier" data-win="earlier" aria-label="Earlier repositories window">
+        {{ partial "home/dock-titlebar.html" (dict "id" "earlier" "title" "Earlier repositories") }}
+        <div class="dock__sc dock__pad">
+          {{ $repos := $home.repos }}
+          <p class="dock__intro">{{ len $repos }} repositories on GitHub, {{ (index $repos (sub (len $repos) 1)).year }} to {{ (index $repos 0).year }}.</p>
+          <ul class="dock__list">
+            {{ range $repos }}
+            <li><a class="dock__rw" href="{{ .href }}" target="_blank" rel="noopener"><span class="dock__strong">{{ .name }}</span><span class="dock__meta">{{ .tech }}, {{ .year }}</span></a></li>
+            {{ end }}
+          </ul>
+        </div>
+      </section>
+
+      <section class="gl dock__win dock__win--writing" data-win="writing" aria-label="Writing window">
+        {{ partial "home/dock-titlebar.html" (dict "id" "writing" "title" "Writing") }}
+        <div class="dock__sc dock__pad">
+          {{ with $latest }}
+            <p class="dock__meta dock__meta--flush">{{ .Date.Format "2 January 2006" }}</p>
+            <h3 class="dock__post">{{ .Title }}</h3>
+            {{ with .Params.summary }}<p class="dock__desc dock__desc--post">{{ . }}</p>{{ end }}
+            <p class="dock__acts dock__acts--post"><a class="dock__act dock__act--main" href="{{ .RelPermalink }}">Read the post</a>{{ with $postsPage }}<a class="dock__act" href="{{ .RelPermalink }}">All posts</a>{{ end }}</p>
+          {{ else }}
+            <p class="dock__intro">No posts yet.</p>
+          {{ end }}
+        </div>
+      </section>
+
+      <section class="gl dock__win dock__win--links" data-win="links" aria-label="Links window">
+        {{ partial "home/dock-titlebar.html" (dict "id" "links" "title" "Links") }}
+        <div class="dock__sc dock__pad">
+          {{ $mail := index $home.links 0 }}
+          <p class="dock__mail"><a href="{{ $mail.href }}">{{ $mail.text }}</a></p>
+          <ul class="dock__links">
+            {{ range after 1 $home.links }}
+            <li><a class="dock__rw dock__rw--block" href="{{ .href }}" target="_blank" rel="noopener"><span class="dock__meta dock__label">{{ .name }}</span><span class="dock__strong dock__label">{{ .text }}</span></a></li>
+            {{ end }}
+          </ul>
+        </div>
+      </section>
+
+    </div>
+
+    <ul class="gl dock__dk" aria-label="Windows">
+      {{ range $wins }}
+      <li><button type="button" class="dock__db" data-dock-btn="{{ .id }}" aria-pressed="true" aria-label="{{ .title }} window"><span class="dock__ic" style="background: {{ .color | safeCSS }}"><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{{ index $icons .id | safeHTML }}</svg></span><span class="dock__dlabel">{{ .label }}</span><span class="dock__dt is-on"></span></button></li>
+      {{ end }}
+    </ul>
+
+    <footer class="dock__foot">
+      <p class="gl dock__pill">© {{ now.Year }} {{ .Title }}. Built with Hugo and Blowfish. {{ partial "dock/credit.html" (dict "prefix" "dock") }}</p>
+    </footer>
+  </div>
+</div>
+{{ with resources.Get "js/dock.js" }}
+  {{ $js := . | resources.Minify | resources.Fingerprint (site.Params.fingerprintAlgorithm | default "sha512") }}
+  <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{ end }}

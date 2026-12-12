@@ -1,0 +1,10 @@
+{{- /* Window title bar. First dot is a real link to the homepage, the other two are decoration.
+       Title: the section's name for a page inside a section, otherwise the page's own title. */ -}}
+{{ $title := .Title }}
+{{ if and .IsPage (.Parent) (not .Parent.IsHome) }}{{ $title = .Parent.Title }}{{ end }}
+<div class="dp__tb">
+  <a class="dp__close" href="{{ site.Home.RelPermalink }}" aria-label="Close this window and go back to the desktop"><span class="dp__cd"></span></a>
+  <span class="dp__dot" aria-hidden="true"></span>
+  <span class="dp__dot dp__dot--2" aria-hidden="true"></span>
+  <p class="dp__title">{{ $title | emojify }}</p>
+</div>

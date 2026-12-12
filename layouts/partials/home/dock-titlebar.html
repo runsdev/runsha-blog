@@ -1,0 +1,7 @@
+{{- /* Window title bar: close button, two inert dots, and the h2 title. Context: dict "id" "title". */ -}}
+<div class="dock__tb">
+  <button type="button" class="dock__close" data-close="{{ .id }}" aria-label="Close the {{ .title }} window"><span class="dock__cd"></span></button>
+  <span class="dock__dot" aria-hidden="true"></span>
+  <span class="dock__dot dock__dot--2" aria-hidden="true"></span>
+  <h2 class="dock__title">{{ .title }}</h2>
+</div>

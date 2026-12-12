@@ -4,6 +4,7 @@ date: 2025-06-20
 weight: 90
 summary: "A LaTeX Beamer theme matching Universitas Gadjah Mada's visual identity — and, by star count, the most useful thing I've published."
 tags: ["LaTeX", "Beamer", "Open Source", "Design"]
+featureimage: "img/home/beamer.jpg"
 ---
 
 **June 2025 — present**

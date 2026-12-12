@@ -4,6 +4,7 @@ date: 2024-10-28
 weight: 50
 summary: "The Next.js platform behind NESCO UGM's 2025 competition — where I moved from writing the code to leading the team writing it."
 tags: ["Next.js", "TypeScript", "DevOps", "Leadership"]
+featureimage: "img/home/nesco.png"
 ---
 
 **December 2024 — June 2025 · NESCO UGM**

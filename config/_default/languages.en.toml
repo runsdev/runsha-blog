@@ -23,7 +23,7 @@ title = "runsha"
     { email = "mailto:harunsixsixfour@gmail.com" },
     { github = "https://github.com/runsdev" },
     { linkedin = "https://www.linkedin.com/in/runsha" },
-    { link = "https://runsha.dev/" },
     { instagram = "https://instagram.com/runsdev" },
     { soundcloud = "https://soundcloud.com/runsha" },
+    { rss = "https://runsha.dev/index.xml" },
   ]

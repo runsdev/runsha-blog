@@ -1,0 +1,1492 @@
+/* "Dock" look for every page except the homepage (loaded from
+   layouts/partials/extend-head-uncached.html; the homepage has dock.css).
+
+   The values (colours, glass, radii, shadows, type) are copied from dock.css.
+   Everything is scoped under .dp, the root that layouts/_default/baseof.html
+   wraps around the page, or under body.dp-body. This sheet is not in a cascade
+   layer, so it beats the theme's Tailwind utilities, including their dark:
+   variants: inner pages look the same whether or not <html> has the dark class.
+
+   Sections: Root, Glass, Wallpaper, Menu bar, Window, Title bar, Content,
+   Article header, Table of contents, Lists, Components, Code, Bottom of page,
+   Search dialog, Print, Motion. */
+
+/* -- Root ------------------------------------------------------------------ */
+html:has(.dp-body) {
+  background: #1f3a4d;
+  color-scheme: light;
+}
+body.dp-body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background: #1f3a4d;
+  color: #15181d;
+  color-scheme: light;
+}
+.dp {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  color: #15181d;
+  font-family: "Host Grotesk", "Segoe UI", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: normal;
+  text-align: left;
+  -webkit-text-size-adjust: 100%;
+}
+.dp *,
+.dp *::before,
+.dp *::after {
+  box-sizing: border-box;
+}
+.dp [hidden] {
+  display: none !important;
+}
+.dp a {
+  color: #0b4ea8;
+  text-underline-offset: 0.2em;
+}
+.dp a:focus-visible,
+.dp button:focus-visible,
+.dp summary:focus-visible {
+  outline: 3px solid #0b4ea8;
+  outline-offset: 2px;
+}
+.dp button {
+  font: inherit;
+  cursor: pointer;
+  margin: 0;
+  border-radius: 0;
+}
+.dp ul,
+.dp ol {
+  list-style: none;
+}
+#the-top {
+  z-index: 200;
+}
+
+/* -- Glass ----------------------------------------------------------------- */
+.dp .gl {
+  background: rgba(255, 255, 255, 0.84);
+  -webkit-backdrop-filter: blur(28px) saturate(1.7);
+  backdrop-filter: blur(28px) saturate(1.7);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .dp .gl {
+    background: #f4f5f7;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* -- Wallpaper (fixed to the viewport so a long page scrolls over it) ------ */
+.dp .dp__bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* Picture wallpaper (params.dock.wallpaper; see layouts/partials/dock/wallpaper.html).
+   It is fixed to the viewport and anchored to its bottom edge, so the horizon
+   and the slope stay in view and only sky is cropped. On upright screens it
+   shifts right to keep the sun on the water in frame. The ground colour is
+   what shows before the picture loads. */
+.dp .dp__bg--pic {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100lvh;
+  background-color: #2b2a6b;
+  background-repeat: no-repeat;
+  background-position: 50% 100%;
+  background-size: cover;
+}
+.dp .dp__bg--noon {
+  background-color: #2f7fdc;
+}
+.dp .dp__bg--night {
+  background-color: #0b1238;
+}
+@media (orientation: portrait) {
+  .dp .dp__bg--pic {
+    background-position: 85% 100%;
+  }
+}
+/* The Marnie still looks down on a bay from a hill, with the horizon in its
+   upper third. It is held nearer its top edge, so a wide screen crops the
+   foreground trees and not the sky, and an upright screen centres on the bay. */
+.dp .dp__bg--marnie {
+  background-color: #4d8a55;
+  background-position: 50% 30%;
+}
+@media (orientation: portrait) {
+  .dp .dp__bg--marnie {
+    background-position: 62% 30%;
+  }
+}
+html:has(.dp__bg--marnie),
+body:has(.dp__bg--marnie) {
+  background-color: #1d4a2b;
+}
+html:has(.dp__bg--twilight),
+body:has(.dp__bg--twilight) {
+  background-color: #0b0c26;
+}
+html:has(.dp__bg--noon),
+body:has(.dp__bg--noon) {
+  background-color: #17603a;
+}
+html:has(.dp__bg--night),
+body:has(.dp__bg--night) {
+  background-color: #04060f;
+}
+@keyframes dp-drift {
+  from {
+    translate: -5% -7%;
+  }
+}
+.dp .dp__circle {
+  position: absolute;
+  border-radius: 50%;
+  animation: dp-drift var(--t) ease-in-out infinite alternate;
+}
+.dp .dp__circle--1 {
+  width: 30rem;
+  height: 30rem;
+  left: -7rem;
+  top: 9rem;
+  background: #f2a65a;
+  --t: 24s;
+}
+.dp .dp__circle--2 {
+  width: 19rem;
+  height: 19rem;
+  right: 9%;
+  top: -5rem;
+  background: #e4572e;
+  --t: 19s;
+}
+.dp .dp__circle--3 {
+  width: 24rem;
+  height: 24rem;
+  right: -6rem;
+  bottom: 1rem;
+  background: #76b5a0;
+  --t: 27s;
+}
+.dp .dp__circle--4 {
+  width: 11rem;
+  height: 11rem;
+  left: 36%;
+  bottom: 5rem;
+  background: #f3dfc1;
+  --t: 21s;
+}
+
+/* -- Menu bar -------------------------------------------------------------- */
+.dp .dp__bar {
+  position: sticky;
+  top: 0;
+  z-index: 70;
+  border-width: 0 0 1px;
+}
+.dp .dp__bar-in {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 3rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+}
+.dp .dp__bar-r {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+}
+.dp .dp__brand,
+.dp .dp__nav a {
+  padding: 0.6rem 0;
+  color: #15181d;
+  text-decoration: none;
+}
+.dp .dp__brand {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.dp .dp__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+.dp .dp__nav a {
+  font-weight: 600;
+  border-bottom: 2px solid transparent;
+  padding-bottom: calc(0.6rem - 2px);
+}
+.dp .dp__nav a[aria-current] {
+  font-weight: 800;
+  border-bottom-color: #15181d;
+}
+.dp .dp__search {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0 -0.7rem 0 -0.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #15181d;
+  font-size: 1.15rem;
+  border-radius: 10px;
+}
+.dp .dp__search:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+/* -- Window ---------------------------------------------------------------- */
+.dp .dp__wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 1.25rem clamp(1rem, 4vw, 3rem) 0;
+}
+@keyframes dp-zoom {
+  from {
+    opacity: 0;
+    transform: translateY(38%) scale(0.5);
+  }
+}
+.dp .dp__win {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0 auto;
+  border-radius: 18px;
+  transform-origin: 50% 100%;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.85);
+  animation: dp-zoom 480ms cubic-bezier(0.2, 1.15, 0.4, 1) both;
+}
+.dp .dp__win--read {
+  max-width: 54rem;
+}
+.dp .dp__win--list {
+  max-width: 72rem;
+}
+.dp .dp__main {
+  min-width: 0;
+  padding: clamp(1.1rem, 3vw, 2rem) clamp(1rem, 3.5vw, 2.25rem) clamp(1.25rem, 3vw, 2rem);
+}
+
+/* -- Title bar ------------------------------------------------------------- */
+.dp .dp__tb {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  color: #15181d;
+}
+.dp .dp__close {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 18px 0 0 0;
+}
+.dp .dp__cd {
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: #c7361b;
+  transition: transform 160ms ease;
+}
+.dp .dp__close:hover > .dp__cd {
+  transform: scale(1.3);
+}
+.dp .dp__dot {
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: #6e7480;
+}
+.dp .dp__dot--2 {
+  margin-left: 0.6rem;
+}
+.dp .dp__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0 5.6rem 0 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: inherit;
+  letter-spacing: normal;
+  color: inherit;
+}
+
+/* -- Content ---------------------------------------------------------------
+   Theme utilities are Tailwind; most of what the theme prints in an article is
+   restyled here by element or by the theme's own class names. */
+.dp .dp__main h1,
+.dp .dp__main h2,
+.dp .dp__main h3,
+.dp .dp__main h4,
+.dp .dp__main h5,
+.dp .dp__main h6 {
+  font-family: inherit;
+  font-style: normal;
+  color: #15181d;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.dp .dp__main h1 {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.dp .prose {
+  --tw-prose-body: #15181d;
+  --tw-prose-headings: #15181d;
+  --tw-prose-lead: #454a54;
+  --tw-prose-links: #0b4ea8;
+  --tw-prose-bold: #15181d;
+  --tw-prose-counters: #454a54;
+  --tw-prose-bullets: #454a54;
+  --tw-prose-hr: rgba(0, 0, 0, 0.18);
+  --tw-prose-quotes: #15181d;
+  --tw-prose-quote-borders: #0b4ea8;
+  --tw-prose-captions: #454a54;
+  --tw-prose-kbd: #15181d;
+  --tw-prose-code: #15181d;
+  --tw-prose-pre-code: #15181d;
+  --tw-prose-pre-bg: #eef0f3;
+  --tw-prose-th-borders: rgba(0, 0, 0, 0.3);
+  --tw-prose-td-borders: rgba(0, 0, 0, 0.14);
+  color: #15181d;
+  max-width: none;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+.dp .prose :where(h2, h3, h4) {
+  font-weight: 800;
+  line-height: 1.2;
+  color: #15181d;
+}
+.dp .prose h2 {
+  font-size: 1.6rem;
+  padding: 0;
+  border: 0;
+}
+.dp .prose h3 {
+  font-size: 1.25rem;
+}
+.dp .prose a {
+  color: #0b4ea8;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  font-weight: 600;
+}
+.dp .prose a[role="button"] {
+  color: #fff;
+}
+.dp .prose strong,
+.dp .prose b {
+  color: #15181d;
+  font-weight: 700;
+}
+.dp .prose hr {
+  border-color: rgba(0, 0, 0, 0.18);
+}
+.dp .prose img,
+.dp .prose video {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+.dp .prose ul > li::before,
+.dp .prose ol > li::before {
+  color: #454a54;
+}
+.dp .prose ul,
+.dp .prose ol {
+  list-style: revert;
+}
+.dp .prose ul.list-none,
+.dp .prose ol.list-none {
+  list-style: none;
+}
+.dp .prose mark {
+  background: #ffe9a8;
+  color: #15181d;
+}
+.dp .prose kbd {
+  color: #15181d;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+/* Anything wider than the window scrolls on its own, not the page. */
+.dp .prose pre,
+.dp .prose .table-wrapper,
+.dp .prose table {
+  max-width: 100%;
+}
+.dp .prose table {
+  display: block;
+  overflow-x: auto;
+}
+.dp .article-content,
+.dp .dp__main section,
+.dp .dp__main article {
+  min-width: 0;
+}
+.dp .article-content {
+  max-width: none;
+  margin-bottom: 2rem;
+  overflow-wrap: break-word;
+}
+.dp .max-w-prose,
+.dp .max-w-fit {
+  max-width: none;
+}
+.dp .dp__main .max-w-prose:not(.article-content) {
+  max-width: none;
+}
+
+/* -- Article header --------------------------------------------------------- */
+.dp .dp__main {
+  --dp-px: clamp(1rem, 3.5vw, 2.25rem);
+  --dp-pt: clamp(1.1rem, 3vw, 2rem);
+}
+/* Feature art is a screenshot of the project. It runs edge to edge across the
+   top of the window at its own shape, from its top edge, capped in height so
+   the title stays in view. The theme's default background is a generic
+   placeholder, so it is not shown. */
+.dp .dp__main > article > div.overflow-hidden:first-child {
+  margin: calc(var(--dp-pt) * -1) calc(var(--dp-px) * -1) 0;
+  height: auto;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+.dp .dp__main > article > div.overflow-hidden:first-child:has(img[src$="/img/background.svg"]) {
+  display: none;
+}
+.dp .dp__main > article > div.overflow-hidden:first-child img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(30rem, 62vh);
+  object-fit: cover;
+  object-position: top;
+  border-radius: 0;
+  box-shadow: none;
+}
+.dp #single_header {
+  max-width: none;
+  margin-top: 1.25rem;
+}
+.dp .dp__main > header:first-child,
+.dp .dp__main > header h1 {
+  margin-top: 0;
+}
+.dp .dp__main > header {
+  margin-bottom: 0.5rem;
+}
+.dp .dp__main :is(.text-neutral-500, .text-neutral-400, .dark\:text-neutral-400, .dark\:text-neutral-500) {
+  color: #454a54;
+}
+.dp .dp__main .text-primary-500,
+.dp .dp__main .text-primary-300,
+.dp .dp__main .text-primary-400 {
+  color: #454a54;
+}
+.dp #single_header :is(h1) {
+  margin-bottom: 0;
+}
+/* Breadcrumbs */
+.dp ol.text-sm {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0 0.35rem;
+  padding: 0;
+  font-size: 0.9375rem;
+}
+.dp ol.text-sm li {
+  margin: 0;
+  padding: 0;
+}
+.dp ol.text-sm a {
+  color: #0b4ea8;
+  font-weight: 600;
+  text-decoration: none;
+}
+.dp ol.text-sm a:hover {
+  text-decoration: underline;
+}
+/* Article meta */
+.dp .dp__main .text-base.text-neutral-500,
+.dp .dp__main .text-sm.text-neutral-500 {
+  font-size: 0.9375rem;
+}
+.dp #single_header > div {
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+}
+.dp #zen-mode-button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.75rem;
+  color: #454a54;
+}
+.dp #zen-mode-button:hover {
+  color: #0b4ea8;
+}
+/* Badges (tags and categories) */
+.dp .dp__main span.rounded-md.border {
+  border-color: rgba(0, 0, 0, 0.35);
+  background: rgba(0, 0, 0, 0.05);
+  color: #15181d;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  padding: 0.05rem 0.45rem;
+}
+.dp .dp__main a:hover > span > span.rounded-md.border {
+  border-color: #0b4ea8;
+  color: #0b4ea8;
+}
+.dp .dp__main a:has(span.rounded-md.border) {
+  text-decoration: none;
+}
+.dp .dp__main a.relative.me-2 {
+  margin-top: 0.4rem;
+}
+
+/* Heading anchors: legible and reachable by keyboard */
+.dp .prose .group > span.absolute {
+  opacity: 0;
+}
+.dp .prose .group:hover > span.absolute,
+.dp .prose .group:focus-within > span.absolute {
+  opacity: 1;
+}
+.dp .prose .group > span.absolute a {
+  color: #454a54;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+/* -- Table of contents -------------------------------------------------------
+   A tinted sidebar inside the window, like the Projects sidebar on the
+   homepage. Beside the text from 64rem up; above it, collapsed, below that. */
+.dp .dp__main section.prose > div.order-first {
+  flex: none;
+  min-width: 0;
+}
+@media (min-width: 64rem) {
+  .dp .dp__main section.prose > div.order-first {
+    width: 14rem;
+    margin: 0 0 0 1.5rem;
+    padding: 0;
+  }
+}
+.dp .toc {
+  padding: 0.6rem;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.06);
+  font-size: 0.9375rem;
+}
+@media (min-width: 64rem) {
+  .dp .toc {
+    position: sticky;
+    top: 4rem;
+  }
+}
+.dp .toc details {
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  max-height: none;
+}
+.dp .toc details > div {
+  margin: 0;
+  min-width: 0;
+  padding: 0.1rem 0;
+  border: 0;
+}
+.dp .toc summary {
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0.3rem 0.7rem;
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+  background: transparent;
+  color: #15181d;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.dp .toc summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.dp .toc details[open] > summary::after {
+  content: "\2212";
+}
+.dp .toc summary::-webkit-details-marker {
+  display: none;
+}
+.dp .toc ul,
+.dp .toc li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dp .toc ul ul {
+  padding-left: 0.9rem;
+}
+.dp .toc a {
+  display: block;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 10px;
+  color: #15181d;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.dp .toc a:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+.dp .toc a.active {
+  background: #0b4ea8;
+  color: #fff;
+}
+
+/* -- Lists -------------------------------------------------------------------
+   Projects, posts, a tag or category: the theme's cards read like the rows in
+   the homepage's Projects window. Thumbnail, then title, date and summary,
+   with a hairline between rows. */
+.dp .dp__main section.grid {
+  display: block;
+  margin: 0;
+}
+.dp .dp__main section.grid > article,
+.dp .dp__main > article.article-link--simple {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  min-height: 0;
+  min-width: 0;
+  padding: 0.9rem 0.5rem;
+  border: 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  position: relative;
+  transition: background-color 160ms ease;
+}
+.dp .dp__main section.grid > article:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+.dp .dp__main section.grid > article:has(a:focus-visible) {
+  outline: 3px solid #0b4ea8;
+  outline-offset: 2px;
+}
+.dp .dp__main section.grid > article a:focus-visible {
+  outline: 0;
+}
+.dp .dp__main section.grid > article.article-link--card > div.thumbnail_card,
+.dp .dp__main section.grid > article > div.thumbnail_card_related {
+  flex: 0 0 9rem;
+  width: 9rem;
+  min-width: 0;
+  height: 6.75rem;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+.dp .dp__main section.grid > article > div.thumbnail_card img,
+.dp .dp__main section.grid > article > div.thumbnail_card_related img {
+  object-position: left top;
+}
+.dp .dp__main section.grid > article > div.thumbnail_card:has(img[src$="/img/featured.svg"]),
+.dp .dp__main section.grid > article > div.thumbnail_card_related:has(img[src$="/img/featured.svg"]) {
+  display: none;
+}
+.dp .dp__main section.grid > article > div.p-4 {
+  flex: 1 1 14rem;
+  min-width: 0;
+  padding: 0;
+}
+.dp .dp__main section.grid > article > div:empty {
+  display: none;
+}
+.dp .dp__main section.grid > article h2 {
+  margin: 0.1rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #15181d;
+  overflow-wrap: anywhere;
+}
+.dp .dp__main section.grid > article h2 a,
+.dp .dp__main section.grid > article a:has(> h2) {
+  color: #15181d;
+  text-decoration: none;
+}
+.dp .dp__main section.grid > article a:has(> h2):hover h2 {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.dp .dp__main section.grid > article .article-link__summary {
+  margin-top: 0.3rem;
+  color: #15181d;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.dp .dp__main section.grid > article .article-link__summary,
+.dp .dp__main section.grid > article .prose {
+  max-width: none;
+}
+/* Meta row inside a list item */
+.dp .dp__main section.grid > article .flex.flex-row.flex-wrap {
+  margin: 0;
+  gap: 0;
+}
+/* Description above a list (markdown from _index.md) */
+.dp .dp__main > section.prose {
+  margin-bottom: 1.25rem;
+}
+.dp .dp__main > section.prose > div {
+  max-width: none;
+}
+.dp .dp__main > header + section.prose {
+  margin-top: 0.5rem;
+}
+
+/* Terms: the tags and categories index */
+.dp .dp__main > section.flex.flex-wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: 0 1.25rem;
+  margin: 1rem 0 0;
+  max-width: none;
+  overflow: visible;
+}
+.dp .dp__main > section.flex.flex-wrap > article {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+.dp .dp__main > section.flex.flex-wrap > article h2 {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.dp .dp__main > section.flex.flex-wrap > article h2 a {
+  flex: 1;
+  padding: 0.7rem 0.5rem;
+  border-radius: 8px;
+  color: #15181d;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.dp .dp__main > section.flex.flex-wrap > article h2 a:hover {
+  background: rgba(0, 0, 0, 0.07);
+}
+.dp .dp__main > section.flex.flex-wrap > article h2 > span:nth-of-type(1) {
+  display: none;
+}
+.dp .dp__main > section.flex.flex-wrap > article h2 > span {
+  color: #454a54;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+/* Related articles */
+.dp .prose + h2,
+.dp .dp__main h2.mt-8 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+.dp .dp__main h2.mt-8 + section.grid {
+  margin-bottom: 1rem;
+}
+
+/* Pagination (page numbers and article prev/next) */
+.dp .dp__main ul.justify-center {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+.dp .dp__main ul.justify-center a,
+.dp .dp__main ul.justify-center .page-link {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  margin: 0;
+  border-radius: 10px;
+  color: #15181d;
+  font-weight: 600;
+  text-decoration: none;
+}
+.dp .dp__main ul.justify-center a:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: #15181d;
+}
+.dp .dp__main ul.justify-center a.bg-primary-200,
+.dp .dp__main ul.justify-center a.dark\:bg-primary-400 {
+  background: #0b4ea8;
+  color: #fff;
+}
+.dp .dp__main > article > footer {
+  max-width: none;
+}
+.dp .dp__main > article > footer hr {
+  border-color: rgba(0, 0, 0, 0.18);
+}
+.dp .dp__main > article > footer a {
+  color: #15181d;
+  font-weight: 600;
+  text-decoration: none;
+  min-height: 2.75rem;
+  align-items: center;
+}
+.dp .dp__main > article > footer a:hover {
+  color: #0b4ea8;
+  text-decoration: underline;
+}
+
+/* Sharing links */
+.dp .dp__main section.justify-center {
+  gap: 0.25rem;
+  padding-top: 1.25rem;
+}
+.dp .dp__main section.justify-center > a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.07);
+  color: #15181d;
+  text-decoration: none;
+}
+.dp .dp__main section.justify-center > a:hover {
+  background: #0b4ea8;
+  color: #fff;
+}
+
+/* -- Components inside articles ----------------------------------------------- */
+/* Buttons from the button shortcode */
+.dp .prose a[role="button"] {
+  --color-neutral: 255, 255, 255;
+  display: inline-block;
+  margin: 0.25rem 0.5rem 0.25rem 0;
+  padding: 0.55rem 1.1rem;
+  border-radius: 10px;
+  background: #0b4ea8;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.dp .prose a[role="button"]:hover {
+  background: #093c82;
+}
+/* Keyword pills */
+.dp .prose .flex.flex-row.flex-wrap span.rounded-full {
+  background: #0b4ea8;
+  color: #fff;
+  font-size: 0.8125rem;
+  padding: 0.05rem 0.55rem;
+}
+/* Lead paragraph */
+.dp .prose .lead {
+  font-family: inherit;
+  font-style: normal;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: #454a54;
+}
+/* Blockquotes */
+.dp .prose blockquote {
+  margin: 1.25rem 0;
+  padding: 0.5rem 1rem;
+  border-inline-start: 4px solid #0b4ea8;
+  border-radius: 0 10px 10px 0;
+  background: rgba(11, 78, 168, 0.07);
+  font-family: inherit;
+  font-style: normal;
+  font-weight: 400;
+  color: #15181d;
+}
+.dp .prose blockquote p::before,
+.dp .prose blockquote p::after {
+  content: none;
+}
+/* Alerts (alert shortcode) */
+.dp .prose div.flex.rounded-md.shadow {
+  background: rgba(11, 78, 168, 0.1);
+  box-shadow: 0 0 0 1px rgba(11, 78, 168, 0.35);
+  color: #15181d;
+}
+.dp .prose div.flex.rounded-md.shadow > span {
+  color: #15181d;
+}
+.dp .prose div.flex.rounded-md.shadow > span:first-child {
+  color: #0b4ea8;
+}
+/* Admonitions (blockquote alerts): one palette on every appearance */
+.dp .prose .admonition {
+  margin: 1.25rem 0;
+  border-radius: 0 12px 12px 0;
+  border-left-color: #0b4ea8;
+  background: rgba(11, 78, 168, 0.09);
+  box-shadow: 0 0 0 1px rgba(11, 78, 168, 0.25);
+  color: #15181d;
+}
+.dp .prose .admonition :is(div, p, span, li, strong) {
+  color: #15181d;
+}
+.dp .prose .admonition svg {
+  color: #0b4ea8;
+}
+/* Tables */
+.dp .prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  color: #15181d;
+}
+.dp .prose thead {
+  border-bottom: 2px solid rgba(0, 0, 0, 0.3);
+}
+.dp .prose th {
+  color: #15181d;
+  font-weight: 700;
+  text-align: start;
+  vertical-align: bottom;
+  padding: 0.5rem 0.75rem;
+  background: rgba(0, 0, 0, 0.05);
+}
+.dp .prose td {
+  padding: 0.55rem 0.75rem;
+  vertical-align: top;
+  color: #15181d;
+}
+.dp .prose tbody tr {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+}
+/* Timeline (resume) */
+.dp .prose ol.list-none {
+  margin: 1.25rem 0 1.25rem 1.1rem;
+  border-inline-start: 2px solid rgba(11, 78, 168, 0.5);
+}
+.dp .prose ol.list-none > li::before {
+  content: none;
+}
+.dp .prose ol.list-none > li > div > div:first-child {
+  background: #0b4ea8;
+  color: #fff;
+}
+.dp .prose ol.list-none > li > div > div:last-child {
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.045);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+  color: #15181d;
+}
+.dp .prose ol.list-none h2,
+.dp .prose ol.list-none h3,
+.dp .prose ol.list-none h4 {
+  color: #15181d;
+}
+.dp .prose ol.list-none h2 {
+  font-size: 1.3rem;
+}
+.dp .prose ol.list-none h4 {
+  font-size: 1rem;
+  color: #454a54;
+}
+.dp .prose ol.list-none h3 {
+  margin: 0;
+}
+.dp .prose ol.list-none :is(p, li, span) {
+  color: #15181d;
+}
+.dp .prose figcaption {
+  color: #454a54;
+}
+/* Icons from the icon shortcode */
+.dp .prose .icon {
+  color: inherit;
+}
+
+/* -- Code -------------------------------------------------------------------- */
+.dp .prose :where(code):not(pre code) {
+  padding: 0.12em 0.35em;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.07);
+  color: #15181d;
+  font-size: 0.9em;
+  font-weight: 500;
+}
+.dp .prose :where(code):not(pre code)::before,
+.dp .prose :where(code):not(pre code)::after {
+  content: none;
+}
+.dp .highlight-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14);
+}
+.dp .prose pre,
+.dp .chroma,
+.dp .bg {
+  background: #eef0f3;
+  color: #15181d;
+}
+.dp .prose pre {
+  margin: 0;
+  border-radius: 0;
+  overflow-x: auto;
+  font-size: 0.9rem;
+}
+.dp .prose pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-weight: 400;
+}
+.dp .codeblock-title {
+  background: #e2e5ea;
+  color: #15181d;
+  border-color: rgba(0, 0, 0, 0.14);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.dp .copy-button {
+  visibility: visible;
+  top: 0.4rem;
+  right: 0.4rem;
+  width: auto;
+  min-width: 4rem;
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  background: #fff;
+  color: #15181d;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.dp .copy-button:hover,
+.dp .copy-button:focus,
+.dp .copy-button:active {
+  background: #0b4ea8;
+  color: #fff;
+}
+
+/* -- Bottom of the page: dock row and footer pill ------------------------------ */
+.dp .dp__dknav {
+  display: flex;
+  justify-content: center;
+  margin: 1.25rem 0 0;
+}
+.dp .dp__dk {
+  margin: 0;
+  width: max-content;
+  max-width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0.6rem 0.9rem 0.4rem;
+  border-radius: 26px;
+  box-shadow: 0 24px 50px -28px rgba(0, 0, 0, 0.8);
+}
+.dp .dp__dk > li {
+  margin: 0 0.3rem;
+  padding: 0;
+  transform-origin: 50% 100%;
+  transition:
+    transform 240ms cubic-bezier(0.2, 0.9, 0.3, 1.3),
+    margin 240ms cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+.dp .dp__dk > li:hover {
+  transform: scale(1.34);
+  margin: 0 0.95rem;
+}
+.dp .dp__dk > li:hover + li,
+.dp .dp__dk > li:has(+ li:hover) {
+  transform: scale(1.15);
+  margin: 0 0.55rem;
+}
+.dp .dp__db {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  color: #15181d;
+  text-decoration: none;
+}
+.dp .dp__ic {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 28%;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    0 10px 18px -10px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.dp .dp__ic svg {
+  display: block;
+  max-width: none;
+}
+.dp .dp__dlabel {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.dp .dp__dt {
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: #15181d;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+.dp .dp__dt.is-on {
+  opacity: 1;
+}
+.dp .dp__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.25rem 0 1.5rem;
+  text-align: center;
+}
+.dp .dp__pill {
+  margin: 0;
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.55rem 1.3rem;
+  color: #454a54;
+  font-size: 0.9375rem;
+}
+/* The wallpaper's credit (params.dock.credits) sits on its own line inside the
+   pill. A pill that holds one is a rounded box, so the wrapped lines stay
+   clear of its ends. */
+.dp .dp__credit {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.8125rem;
+  text-wrap: balance;
+}
+.dp .dp__pill:has(.dp__credit) {
+  max-width: 100%;
+  border-radius: 1.25rem;
+  padding: 0.65rem 1.3rem;
+}
+.dp .dp__fnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.dp .dp__fnav a {
+  display: inline-block;
+  min-height: 2.75rem;
+  border-radius: 999px;
+  padding: 0.6rem 1.1rem;
+  background: rgba(255, 255, 255, 0.84);
+  -webkit-backdrop-filter: blur(28px) saturate(1.7);
+  backdrop-filter: blur(28px) saturate(1.7);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  color: #15181d;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.dp .dp__fnav a:hover {
+  background: #fff;
+  color: #0b4ea8;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .dp .dp__fnav a {
+    background: #f4f5f7;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* -- Scroll to top and search dialog (both outside .dp) -------------------------- */
+body.dp-body #scroll-to-top a {
+  width: 3rem;
+  height: 3rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.7);
+  color: #15181d;
+  font-family: "Host Grotesk", "Segoe UI", sans-serif;
+}
+body.dp-body #scroll-to-top a:hover {
+  background: #0b4ea8;
+  color: #fff;
+}
+body.dp-body #scroll-to-top a:focus-visible {
+  outline: 3px solid #0b4ea8;
+  outline-offset: 2px;
+}
+body.dp-body #search-wrapper {
+  background: rgba(21, 24, 29, 0.55);
+  font-family: "Host Grotesk", "Segoe UI", sans-serif;
+  font-size: 1.0625rem;
+  color: #15181d;
+}
+body.dp-body #search-modal {
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 18px;
+  background: #f7f8fa;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.85);
+  color: #15181d;
+}
+body.dp-body #search-modal :is(input, button, a, li, div, span, section, header) {
+  color: #15181d;
+}
+body.dp-body #search-query {
+  color: #15181d;
+}
+body.dp-body #search-query::placeholder {
+  color: #454a54;
+  opacity: 1;
+}
+body.dp-body #search-modal header > form > div,
+body.dp-body #close-search-button {
+  color: #454a54;
+}
+body.dp-body #close-search-button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border-radius: 10px;
+}
+body.dp-body #close-search-button:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: #15181d;
+}
+body.dp-body #search-results li {
+  margin: 0 0 0.5rem;
+}
+body.dp-body #search-results a {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+  text-decoration: none;
+}
+body.dp-body #search-results a:hover,
+body.dp-body #search-results a:focus {
+  background: rgba(11, 78, 168, 0.14);
+}
+body.dp-body #search-results :is(.text-neutral-500, .text-primary-500, .dark\:text-neutral-400),
+body.dp-body #search-results a > div:last-child {
+  color: #454a54;
+}
+body.dp-body #search-query:focus-visible,
+body.dp-body #search-results a:focus-visible {
+  outline: 3px solid #0b4ea8;
+  outline-offset: 2px;
+}
+
+/* -- Print -------------------------------------------------------------------
+   White page, no wallpaper, bar, glass or dock: the resume prints as a document. */
+@media print {
+  html:has(.dp-body),
+  body.dp-body {
+    background: #fff;
+  }
+  .dp {
+    overflow: visible;
+    color: #000;
+    font-size: 11pt;
+  }
+  .dp .dp__bg,
+  .dp .dp__bar,
+  .dp .dp__tb,
+  .dp .dp__dknav,
+  .dp .dp__foot,
+  body.dp-body #scroll-to-top,
+  body.dp-body #search-wrapper {
+    display: none !important;
+  }
+  .dp .gl {
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border: 0;
+    box-shadow: none;
+  }
+  .dp .dp__wrap {
+    max-width: none;
+    padding: 0;
+  }
+  .dp .dp__win {
+    max-width: none;
+    border-radius: 0;
+    animation: none;
+    box-shadow: none;
+  }
+  .dp .dp__main {
+    padding: 0;
+  }
+  .dp .dp__main > article > div.overflow-hidden:first-child {
+    display: none;
+  }
+  .dp .dp__main h1,
+  .dp .dp__main h2,
+  .dp .dp__main h3,
+  .dp .dp__main h4,
+  .dp .prose,
+  .dp .prose :is(p, li, td, th, strong, span) {
+    color: #000;
+  }
+  .dp .prose a {
+    color: #000;
+    text-decoration: none;
+  }
+  .dp .prose ol.list-none {
+    margin-left: 1.75rem;
+  }
+  .dp .prose ol.list-none > li > div > div:last-child {
+    background: none;
+    box-shadow: none;
+  }
+}
+
+/* -- Motion ---------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .dp *,
+  .dp *::before,
+  .dp *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* -- Syntax colours ---------------------------------------------------------------
+   The theme's light GitHub palette (assets/css/components/chroma.css, the html:not(.dark)
+   block), scoped to .dp so dark mode does not swap it. Same on every appearance. */
+.dp .chroma .err { color:#f6f8fa;background-color:#82071e }
+.dp .chroma .lnt { white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f }
+.dp .chroma .ln { white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f }
+.dp .chroma .k { color:#cf222e }
+.dp .chroma .kc { color:#cf222e }
+.dp .chroma .kd { color:#cf222e }
+.dp .chroma .kn { color:#cf222e }
+.dp .chroma .kp { color:#cf222e }
+.dp .chroma .kr { color:#cf222e }
+.dp .chroma .kt { color:#cf222e }
+.dp .chroma .na { color:#1f2328 }
+.dp .chroma .nc { color:#1f2328 }
+.dp .chroma .no { color:#0550ae }
+.dp .chroma .nd { color:#0550ae }
+.dp .chroma .ni { color:#6639ba }
+.dp .chroma .nl { color:#900;font-weight:bold }
+.dp .chroma .nn { color:#24292e }
+.dp .chroma .nx { color:#1f2328 }
+.dp .chroma .nt { color:#0550ae }
+.dp .chroma .nb { color:#6639ba }
+.dp .chroma .bp { color:#6a737d }
+.dp .chroma .nv { color:#953800 }
+.dp .chroma .vc { color:#953800 }
+.dp .chroma .vg { color:#953800 }
+.dp .chroma .vi { color:#953800 }
+.dp .chroma .vm { color:#953800 }
+.dp .chroma .nf { color:#6639ba }
+.dp .chroma .fm { color:#6639ba }
+.dp .chroma .s { color:#0a3069 }
+.dp .chroma .sa { color:#0a3069 }
+.dp .chroma .sb { color:#0a3069 }
+.dp .chroma .sc { color:#0a3069 }
+.dp .chroma .dl { color:#0a3069 }
+.dp .chroma .sd { color:#0a3069 }
+.dp .chroma .s2 { color:#0a3069 }
+.dp .chroma .se { color:#0a3069 }
+.dp .chroma .sh { color:#0a3069 }
+.dp .chroma .si { color:#0a3069 }
+.dp .chroma .sx { color:#0a3069 }
+.dp .chroma .sr { color:#0a3069 }
+.dp .chroma .s1 { color:#0a3069 }
+.dp .chroma .ss { color:#032f62 }
+.dp .chroma .m { color:#0550ae }
+.dp .chroma .mb { color:#0550ae }
+.dp .chroma .mf { color:#0550ae }
+.dp .chroma .mh { color:#0550ae }
+.dp .chroma .mi { color:#0550ae }
+.dp .chroma .il { color:#0550ae }
+.dp .chroma .mo { color:#0550ae }
+.dp .chroma .o { color:#0550ae }
+.dp .chroma .ow { color:#0550ae }
+.dp .chroma .p { color:#1f2328 }
+.dp .chroma .c { color:#57606a }
+.dp .chroma .ch { color:#57606a }
+.dp .chroma .cm { color:#57606a }
+.dp .chroma .c1 { color:#57606a }
+.dp .chroma .cs { color:#57606a }
+.dp .chroma .cp { color:#57606a }
+.dp .chroma .cpf { color:#57606a }
+.dp .chroma .gd { color:#82071e;background-color:#ffebe9 }
+.dp .chroma .ge { color:#1f2328 }
+.dp .chroma .gi { color:#116329;background-color:#dafbe1 }
+.dp .chroma .go { color:#1f2328 }
+.dp .chroma .gl { text-decoration:underline }
+.dp .chroma .w { color:#fff }
+.dp .chroma .ln, .dp .chroma .lnt { color: #57606a; }
+.dp .chroma .c, .dp .chroma .ch, .dp .chroma .cm, .dp .chroma .c1, .dp .chroma .cs, .dp .chroma .cp, .dp .chroma .cpf, .dp .chroma .bp { color: #57606a; }
+.dp .chroma .hl { background-color: #dfe3e8; }
+
+/* The dark palette also sets bold and italic on some tokens; keep the light weights. */
+.dp .chroma :is(.nc, .no, .nd, .ne, .nf, .fm, .o, .ow, .cs, .cp, .cpf, .gh, .gs) { font-weight: 400; }
+.dp .chroma .ge { font-style: normal; }
+/* Red keywords measure 4.45:1 on the code background; this is 5.9:1. */
+.dp .chroma :is(.k, .kc, .kd, .kn, .kp, .kr, .kt) { color: #b31d28; }

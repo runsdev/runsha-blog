@@ -18,6 +18,11 @@
   pageRef = "resume"
   weight = 30
 
+[[main]]
+  name = "Links"
+  pageRef = "links"
+  weight = 40
+
 # -- Footer Menu --
 # Displayed at the bottom of the page, just before the copyright notice.
 

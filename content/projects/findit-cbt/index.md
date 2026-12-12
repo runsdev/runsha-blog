@@ -4,6 +4,7 @@ date: 2025-06-14
 weight: 60
 summary: "A real-time collaborative exam platform with role-based access, live monitoring, automatic scoring, and anti-cheating measures — serving 200+ concurrent users."
 tags: ["Next.js", "TypeScript", "Supabase", "Real-time"]
+featureimage: "img/home/findit.png"
 ---
 
 **November 2023 — July 2025 · FIND-IT**

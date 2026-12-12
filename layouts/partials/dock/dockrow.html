@@ -1,0 +1,26 @@
+{{- /* The dock: five plain links at the end of the page, a dot under the current section. */ -}}
+{{ $page := . }}
+
+{{ $icons := dict
+  "home" `<path d="M4 11.5 12 5l8 6.5"></path><path d="M6 10.5V19h4.5v-5h3v5H18v-8.5"></path>`
+  "projects" `<rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect>`
+  "posts" `<path d="M5 6h14M5 12h14M5 18h9"></path>`
+  "resume" `<path d="M7 3.5h7l4 4V20.5H7z"></path><path d="M14 3.5v4h4"></path><path d="M9.5 12.5h5M9.5 16h5"></path>`
+  "links" `<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path>`
+}}
+{{ $items := slice
+  (dict "id" "home" "label" "Home" "color" "#0B4EA8" "url" site.Home.RelPermalink)
+  (dict "id" "projects" "label" "Projects" "color" "#B8401A" "url" ("projects/" | relLangURL))
+  (dict "id" "posts" "label" "Posts" "color" "#8A5A00" "url" ("posts/" | relLangURL))
+  (dict "id" "resume" "label" "Resume" "color" "#2F6654" "url" ("resume/" | relLangURL))
+  (dict "id" "links" "label" "Links" "color" "#5A3E9E" "url" ("links/" | relLangURL))
+}}
+<nav class="dp__dknav" aria-label="Sections">
+  <ul class="gl dp__dk">
+    {{ range $items }}
+      {{ $on := cond (eq .id "home") $page.IsHome (hasPrefix $page.RelPermalink .url) }}
+      {{ $exact := eq .url $page.RelPermalink }}
+      <li><a class="dp__db" href="{{ .url }}"{{ if and $on $exact }} aria-current="page"{{ else if $on }} aria-current="true"{{ end }}><span class="dp__ic" style="background: {{ .color | safeCSS }}"><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{{ index $icons .id | safeHTML }}</svg></span><span class="dp__dlabel">{{ .label }}</span><span class="dp__dt{{ if $on }} is-on{{ end }}"></span></a></li>
+    {{ end }}
+  </ul>
+</nav>

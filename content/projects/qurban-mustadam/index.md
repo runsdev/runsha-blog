@@ -4,6 +4,7 @@ date: 2026-04-07
 weight: 70
 summary: "Live tracking for Qurban animal processing, with push notifications — and no database at all, because a Google Sheet was the right answer."
 tags: ["Next.js", "TypeScript", "Web Push", "Google Sheets API"]
+featureimage: "img/home/qurban.png"
 ---
 
 **April 2026 — June 2026**

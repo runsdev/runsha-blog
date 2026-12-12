@@ -1,0 +1,488 @@
+{
+  "kinds": [
+    {
+      "id": "platform",
+      "label": "Platforms"
+    },
+    {
+      "id": "game",
+      "label": "Games and Web3"
+    },
+    {
+      "id": "research",
+      "label": "Research"
+    },
+    {
+      "id": "theme",
+      "label": "Themes and docs"
+    }
+  ],
+  "projects": [
+    {
+      "id": "flood",
+      "name": "Indonesia Flood What-If",
+      "kind": "research",
+      "meta": "November 2026, two-person competition team",
+      "description": "A flood-risk model for a country with no open river gauges. It was trained on 43,545 satellite-mapped flood days elsewhere, then tested on Indonesian floods it had never seen.",
+      "stack": "Python, scikit-learn, Leaflet",
+      "links": [
+        {
+          "href": "https://indonesia-flood-whatif.pages.dev",
+          "label": "Open the demo"
+        },
+        {
+          "href": "https://github.com/runsdev/rotten-capybara",
+          "label": "Source"
+        }
+      ],
+      "image": "flood.png",
+      "alt": "Flood What-If home page in Indonesian, asking how flood-prone your place is, above a place and date form"
+    },
+    {
+      "id": "kkn",
+      "name": "KKN Badko Blog",
+      "kind": "platform",
+      "meta": "July 2026",
+      "description": "A Next.js blog that reads from the Blogger API with ten-minute ISR, so the authors keep writing in the tool they already use.",
+      "stack": "Next.js, Blogger API v3, Tailwind",
+      "links": [
+        {
+          "href": "https://github.com/runsdev/kkn-badko",
+          "label": "Source"
+        }
+      ]
+    },
+    {
+      "id": "quran",
+      "name": "QuranGuessr",
+      "kind": "game",
+      "meta": "April 2026 to now",
+      "description": "A GeoGuessr-style platform that turns Quran memorisation into a competitive, trackable skill, with an ELO rating against all 604 pages of the Mus-haf.",
+      "stack": "Next.js, Prisma, PostgreSQL, OIDC",
+      "links": [
+        {
+          "href": "https://quran-guessr.runsha.dev",
+          "label": "Play it"
+        },
+        {
+          "href": "https://github.com/runsdev/quran-guessr",
+          "label": "Source"
+        }
+      ],
+      "image": "quran.png",
+      "alt": "QuranGuessr quiz page showing the Missing Word Count and Locate the Verse game modes"
+    },
+    {
+      "id": "qurban",
+      "name": "Qurban Al-Mustadam",
+      "kind": "platform",
+      "meta": "April to June 2026",
+      "description": "Live tracking for Qurban animal processing with push notifications, and no database at all, because a Google Sheet was the right answer.",
+      "stack": "Next.js 16, Google Sheets API, Web Push",
+      "links": [
+        {
+          "href": "https://qurtek.runsha.dev",
+          "label": "Open the site"
+        },
+        {
+          "href": "https://github.com/runsdev/qurban-mustadam",
+          "label": "Source"
+        }
+      ],
+      "image": "qurban.png",
+      "alt": "Qurban Al-Mustadam live report dashboard with totals for animals, progress and estimated weight"
+    },
+    {
+      "id": "planno",
+      "name": "Planno",
+      "kind": "platform",
+      "meta": "February to June 2026, cloud engineer on a team project",
+      "description": "An intelligent planner combining tasks, calendar and habit tracking. I built the backend and cloud infrastructure.",
+      "stack": "FastAPI, MongoDB, Prisma",
+      "links": [
+        {
+          "href": "https://gh-planno.runsha.dev/",
+          "label": "Open the project page"
+        },
+        {
+          "href": "https://github.com/runsdev/Planno",
+          "label": "Source"
+        }
+      ],
+      "image": "planno.png",
+      "alt": "Header of the Planno project page, reading Team Procrastinator"
+    },
+    {
+      "id": "outline",
+      "name": "Image Outlining",
+      "kind": "research",
+      "meta": "October 2025",
+      "description": "A Python script that turns a photo into edge, pencil and three grades of detailed sketch.",
+      "stack": "Python",
+      "links": [
+        {
+          "href": "https://github.com/runsdev/python-image-outlining",
+          "label": "Source"
+        }
+      ]
+    },
+    {
+      "id": "domjudge",
+      "name": "DOMjudge Custom Theme",
+      "kind": "theme",
+      "meta": "September 2025",
+      "description": "A Docker image on top of domjudge/domserver that reskins the contest judge with custom CSS and Geist fonts.",
+      "stack": "Docker, CSS",
+      "links": [
+        {
+          "href": "https://github.com/runsdev/domserver-customcss",
+          "label": "Source"
+        }
+      ]
+    },
+    {
+      "id": "beamer",
+      "name": "UGM Snowy Blue Beamer Template",
+      "kind": "theme",
+      "meta": "June 2025 to now",
+      "description": "A LaTeX Beamer theme matching Universitas Gadjah Mada's visual identity and, by star count, the most useful thing I've published.",
+      "stack": "LaTeX, Beamer",
+      "links": [
+        {
+          "href": "https://github.com/runsdev/ugm-snowyblue-beamer-template",
+          "label": "Source"
+        }
+      ],
+      "image": "beamer.jpg",
+      "alt": "Title slide of the UGM Beamer template, the university logo over snowy mountains"
+    },
+    {
+      "id": "signage",
+      "name": "Prayer Information Digital Signage",
+      "kind": "platform",
+      "meta": "June 2025 to now, commercial work for Teknindo LLC",
+      "description": "Full-stack Next.js signage for prayer times, engineered to run 24/7 on offline mini-PCs and edge devices.",
+      "stack": "Next.js, TypeScript, edge deployment",
+      "links": [],
+      "note": "Private, nothing public to open"
+    },
+    {
+      "id": "loadbal",
+      "name": "Load Balancer Simulator",
+      "kind": "research",
+      "meta": "June 2025",
+      "description": "A PyGame visualiser comparing seven load-balancing algorithms under light, burst and hostile traffic, with HTML, CSV and JSON reports.",
+      "stack": "Python, PyGame, NumPy",
+      "links": [
+        {
+          "href": "https://github.com/runsdev/Robot-Perisai-Tempur-Angkasa-I-PETAI",
+          "label": "Source"
+        }
+      ]
+    },
+    {
+      "id": "event",
+      "name": "Event App",
+      "kind": "platform",
+      "meta": "June 2025",
+      "description": "An event-management prototype with a PostgreSQL schema for ticketing modes, sale periods, waitlists and attendance.",
+      "stack": "Next.js, PostgreSQL",
+      "links": [
+        {
+          "href": "https://github.com/runsdev/event-app",
+          "label": "Source"
+        }
+      ]
+    },
+    {
+      "id": "hybrid",
+      "name": "HybridHaven",
+      "kind": "game",
+      "meta": "May to June 2025",
+      "description": "A Web3 NFT game where merging two creatures mints a new one. Images by Gemini, rarity by Chainlink VRF, metadata pinned to IPFS.",
+      "stack": "Next.js, Ethereum, Chainlink VRF, IPFS",
+      "links": [
+        {
+          "href": "https://web3-project-runs-664.vercel.app",
+          "label": "Play it"
+        },
+        {
+          "href": "https://github.com/runsdev/hybridhaven",
+          "label": "Source"
+        },
+        {
+          "href": "https://testnets.opensea.io/collection/hybridhaven",
+          "label": "See the collection on OpenSea"
+        }
+      ],
+      "image": "hybrid.png",
+      "alt": "HybridHaven landing page listing its features above a connect-wallet button"
+    },
+    {
+      "id": "ao3",
+      "name": "AO3 Darker Dracula",
+      "kind": "theme",
+      "meta": "May 2025",
+      "description": "A darker Dracula site skin for Archive of Our Own, in plain CSS.",
+      "stack": "CSS",
+      "links": [
+        {
+          "href": "https://github.com/runsdev/ao3-darker-dracula-css",
+          "label": "Source"
+        }
+      ]
+    },
+    {
+      "id": "opengl",
+      "name": "OpenGL TVG Boilerplate",
+      "kind": "theme",
+      "meta": "April 2025",
+      "description": "A starting point for OpenGL projects in VS Code.",
+      "stack": "C++, OpenGL",
+      "links": [
+        {
+          "href": "https://github.com/runsdev/opengl-tvg",
+          "label": "Source"
+        }
+      ]
+    },
+    {
+      "id": "web3",
+      "name": "Web3 Contract Suite",
+      "kind": "game",
+      "meta": "March 2025",
+      "description": "A Next.js front end for documenting and calling smart contracts. One so far: a Friendship Faucet.",
+      "stack": "Next.js, TypeScript",
+      "links": [
+        {
+          "href": "https://web3-central-contracts.vercel.app",
+          "label": "Open the site"
+        },
+        {
+          "href": "https://github.com/runsdev/web3-central-contracts",
+          "label": "Source"
+        }
+      ],
+      "image": "web3.png",
+      "alt": "Web3 Contract Suite page listing one contract, the Friendship Faucet"
+    },
+    {
+      "id": "nesco",
+      "name": "NESCO 2025",
+      "kind": "platform",
+      "meta": "December 2024 to June 2025, project manager",
+      "description": "The Next.js platform behind NESCO UGM's 2025 competition, where I moved from writing the code to leading the team writing it.",
+      "stack": "Next.js, CI/CD",
+      "links": [
+        {
+          "href": "https://nesco-2025-mirror.vercel.app",
+          "label": "Open the mirror"
+        },
+        {
+          "href": "https://github.com/runsdev/nesco_2025_mirror",
+          "label": "Source"
+        }
+      ],
+      "image": "nesco.png",
+      "alt": "NESCO 2025 landing page, an illustrated landscape of mountains, power lines and wind turbines"
+    },
+    {
+      "id": "porsenigama",
+      "name": "PORSENIGAMA 2024",
+      "kind": "platform",
+      "meta": "August to December 2024, senior backend developer",
+      "description": "Event registration for the UGM sports and arts week, with an end-to-end type-safe tRPC layer tuned for 1,000+ users.",
+      "stack": "Next.js, tRPC",
+      "links": [
+        {
+          "href": "https://porsenigama24.vercel.app",
+          "label": "Open the mirror"
+        }
+      ],
+      "image": "porsenigama.png",
+      "alt": "PORSENIGAMA site with its torch and flower emblem on a blue sky"
+    },
+    {
+      "id": "sate",
+      "name": "Satu Teladan (SATE)",
+      "kind": "platform",
+      "meta": "June 2024 to now",
+      "description": "A cross-platform mobile app built with Expo and React Native, backed by a PostgreSQL service layer.",
+      "stack": "React Native, Expo, NativeWind, PostgreSQL",
+      "links": [],
+      "note": "Closed source, nothing public to open"
+    },
+    {
+      "id": "altair",
+      "name": "Altair Docs",
+      "kind": "theme",
+      "meta": "May 2024",
+      "description": "Documentation for Altair's libraries and programs, written in MDX.",
+      "stack": "MDX",
+      "links": [
+        {
+          "href": "https://altair-docs.vercel.app",
+          "label": "Read the docs"
+        },
+        {
+          "href": "https://github.com/runsdev/altair-docs",
+          "label": "Source"
+        }
+      ],
+      "image": "altair.png",
+      "alt": "Altair documentation page opening with a contribution guide"
+    },
+    {
+      "id": "pionir",
+      "name": "PIONIR Gadjah Mada 2024",
+      "kind": "platform",
+      "meta": "March to August 2024, senior frontend developer",
+      "description": "The information site for UGM orientation, statically generated and scaled to serve more than 10,000 users.",
+      "stack": "Next.js, SSG",
+      "links": [],
+      "note": "Private repository, nothing public to open"
+    },
+    {
+      "id": "findit",
+      "name": "FIND-IT Computer-Based Testing",
+      "kind": "platform",
+      "meta": "November 2023 to July 2025",
+      "description": "A real-time collaborative exam platform with role-based access, live monitoring, automatic scoring and anti-cheating measures, for 200+ concurrent users.",
+      "stack": "Next.js, Supabase, real-time",
+      "links": [
+        {
+          "href": "https://cbt.runsha.dev",
+          "label": "Open the site"
+        },
+        {
+          "href": "https://github.com/runsdev/cbt-runsha",
+          "label": "Source"
+        }
+      ],
+      "image": "findit.png",
+      "alt": "Welcome screen of the CBT system asking the visitor to sign in"
+    }
+  ],
+  "repos": [
+    {
+      "name": "www-runsha",
+      "year": "2025",
+      "tech": "Payload CMS",
+      "href": "https://github.com/runsdev/www-runsha"
+    },
+    {
+      "name": "portfolio",
+      "year": "2025",
+      "tech": "Next.js",
+      "href": "https://github.com/runsdev/portfolio"
+    },
+    {
+      "name": "runsdev-blog",
+      "year": "2024",
+      "tech": "Next.js",
+      "href": "https://github.com/runsdev/runsdev-blog"
+    },
+    {
+      "name": "nesco-sinau-mirror",
+      "year": "2024",
+      "tech": "JavaScript",
+      "href": "https://github.com/runsdev/nesco-sinau-mirror"
+    },
+    {
+      "name": "personal-blog",
+      "year": "2023",
+      "tech": "MDX",
+      "href": "https://github.com/runsdev/personal-blog"
+    },
+    {
+      "name": "quran_bot",
+      "year": "2023",
+      "tech": "Python",
+      "href": "https://github.com/runsdev/quran_bot"
+    },
+    {
+      "name": "BotGabutReborn",
+      "year": "2022",
+      "tech": "discord.py",
+      "href": "https://github.com/runsdev/BotGabutReborn"
+    },
+    {
+      "name": "web-development",
+      "year": "2022",
+      "tech": "HTML",
+      "href": "https://github.com/runsdev/web-development"
+    },
+    {
+      "name": "personal-web",
+      "year": "2022",
+      "tech": "HTML",
+      "href": "https://github.com/runsdev/personal-web"
+    },
+    {
+      "name": "Project-Euler",
+      "year": "2021",
+      "tech": "Python",
+      "href": "https://github.com/runsdev/Project-Euler"
+    },
+    {
+      "name": "python-x2-harun",
+      "year": "2021",
+      "tech": "Python",
+      "href": "https://github.com/runsdev/python-x2-harun"
+    },
+    {
+      "name": "c-plus-plus",
+      "year": "2021",
+      "tech": "C++",
+      "href": "https://github.com/runsdev/c-plus-plus"
+    },
+    {
+      "name": "pascal",
+      "year": "2021",
+      "tech": "Pascal",
+      "href": "https://github.com/runsdev/pascal"
+    }
+  ],
+  "links": [
+    {
+      "name": "Email",
+      "text": "harunsixsixfour@gmail.com",
+      "href": "mailto:harunsixsixfour@gmail.com"
+    },
+    {
+      "name": "GitHub",
+      "text": "github.com/runsdev",
+      "href": "https://github.com/runsdev"
+    },
+    {
+      "name": "LinkedIn",
+      "text": "linkedin.com/in/runsha",
+      "href": "https://www.linkedin.com/in/runsha"
+    },
+    {
+      "name": "Instagram",
+      "text": "instagram.com/runsdev",
+      "href": "https://instagram.com/runsdev"
+    },
+    {
+      "name": "SoundCloud",
+      "text": "soundcloud.com/runsha",
+      "href": "https://soundcloud.com/runsha"
+    },
+    {
+      "name": "RSS feed",
+      "text": "runsha.dev/index.xml",
+      "href": "https://runsha.dev/index.xml"
+    },
+    {
+      "name": "This site",
+      "text": "runsha.dev",
+      "href": "https://runsha.dev/"
+    },
+    {
+      "name": "Source of this site",
+      "text": "github.com/runsdev/runsha-blog",
+      "href": "https://github.com/runsdev/runsha-blog"
+    }
+  ]
+}

@@ -16,6 +16,8 @@ showSummary: false
 sharingLinks: false
 showEdit: false
 showBreadcrumbs: false
+showHero: false
+showRelatedContent: false
 layoutBackgroundHeaderSpace: false
 ---
 

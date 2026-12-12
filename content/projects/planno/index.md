@@ -4,6 +4,7 @@ date: 2026-02-24
 weight: 80
 summary: "An intelligent planner combining tasks, calendar, and habit tracking — I built the backend and cloud infrastructure."
 tags: ["FastAPI", "Python", "MongoDB", "Prisma", "Infrastructure"]
+featureimage: "img/home/planno.png"
 ---
 
 **February 2026 — June 2026 · team project**
@@ -25,5 +26,5 @@ The replica set was the fiddly part. Prisma needs transactions, MongoDB only off
 a replica set, and a single-node replica set is an odd thing to explain to anyone reviewing your
 infrastructure — but it's the correct configuration.
 
-{{< button href="https://planno.runsha.dev" target="_blank" rel="noopener" >}}Live{{< /button >}} &nbsp;
+{{< button href="https://gh-planno.runsha.dev/" target="_blank" rel="noopener" >}}Project page{{< /button >}} &nbsp;
 {{< button href="https://github.com/runsdev/Planno" target="_blank" rel="noopener" >}}Source{{< /button >}}

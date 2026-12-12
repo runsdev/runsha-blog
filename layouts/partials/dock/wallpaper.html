@@ -1,0 +1,29 @@
+{{- /* The wallpaper behind the windows. Call with (dict "prefix" "dock") on the
+       homepage or (dict "prefix" "dp") on every other page; the prefix picks the
+       class names in dock.css or dock-page.css.
+       params.dock.wallpaper names a picture in assets/img/wallpaper/, without its
+       extension: marnie (a film still, .jpg) or twilight, noon or night (drawn
+       by tools/wallpaper/gen.js, .svg). Left empty, or naming a file that is
+       not there, the wallpaper is the plain teal ground with four drifting
+       circles. */ -}}
+{{- $p := .prefix | default "dp" -}}
+{{- $name := "" -}}
+{{- with site.Params.dock }}{{ $name = .wallpaper | default "" }}{{ end -}}
+{{- $pic := false -}}
+{{- with $name -}}
+  {{- range slice "svg" "webp" "jpg" "jpeg" "png" -}}
+    {{- if not $pic }}{{ $pic = resources.Get (printf "img/wallpaper/%s.%s" $name .) }}{{ end -}}
+  {{- end -}}
+  {{- if not $pic }}{{ warnf "params.dock.wallpaper is %q, but assets/img/wallpaper/ has no %s.svg, .webp, .jpg, .jpeg or .png; showing the circles instead" . . }}{{ end -}}
+{{- end -}}
+{{- if $pic -}}
+  {{- $pic = $pic | resources.Fingerprint "sha256" }}
+<div class="{{ $p }}__bg {{ $p }}__bg--pic {{ $p }}__bg--{{ $name }}" aria-hidden="true" style="{{ printf "background-image:url(%s)" $pic.RelPermalink | safeCSS }}"></div>
+{{- else }}
+<div class="{{ $p }}__bg" aria-hidden="true">
+  <div class="{{ $p }}__circle {{ $p }}__circle--1"></div>
+  <div class="{{ $p }}__circle {{ $p }}__circle--2"></div>
+  <div class="{{ $p }}__circle {{ $p }}__circle--3"></div>
+  <div class="{{ $p }}__circle {{ $p }}__circle--4"></div>
+</div>
+{{- end -}}

@@ -1,0 +1,23 @@
+{{- /* Footer pill and the theme's footer menu (Tags, Categories). Also runs the theme's footer extras. */ -}}
+<footer id="site-footer" class="dp__foot print:hidden">
+  <p class="gl dp__pill">&copy; {{ now.Year }} {{ site.Home.Title }}. Built with Hugo and Blowfish. {{ partial "dock/credit.html" (dict "prefix" "dp") }}</p>
+  {{ if .Site.Params.footer.showMenu | default true }}
+    {{ with .Site.Menus.footer }}
+      <nav class="dp__fnav" aria-label="Footer">
+        {{ range . }}<a href="{{ .URL }}">{{ .Name | markdownify }}</a>{{ end }}
+      </nav>
+    {{ end }}
+  {{ end }}
+  {{ if not .Site.Params.disableImageZoom | default true }}
+    <script>
+      mediumZoom(document.querySelectorAll("img:not(.nozoom)"), {
+        margin: 24,
+        background: "rgba(0,0,0,0.5)",
+        scrollOffset: 0,
+      });
+    </script>
+  {{ end }}
+  {{ if templates.Exists "partials/extend-footer.html" }}
+    {{ partialCached "extend-footer.html" . }}
+  {{ end }}
+</footer>

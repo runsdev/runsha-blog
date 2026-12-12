@@ -1,0 +1,13 @@
+{{- /* Page-specific head additions. Not cached, so it can branch on the page.
+       The Dock homepage (params.homepage.layout = "custom") loads dock.css;
+       every other page loads dock-page.css, the same look for the inner pages.
+       Both use Host Grotesk. */ -}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+{{ $sheet := "css/dock-page.css" }}
+{{ if and .IsHome (eq site.Params.homepage.layout "custom") }}{{ $sheet = "css/dock.css" }}{{ end }}
+{{ with resources.Get $sheet }}
+  {{ $css := . | resources.Minify | resources.Fingerprint (site.Params.fingerprintAlgorithm | default "sha512") }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{ end }}

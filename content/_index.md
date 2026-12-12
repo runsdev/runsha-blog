@@ -17,3 +17,5 @@ and getting a box to serve reliably at 3am with no network.
 {{< button href="/projects/" >}}See my work{{< /button >}}
 &nbsp;
 {{< button href="/resume/" >}}Read my resume{{< /button >}}
+&nbsp;
+{{< button href="/links/" >}}Find me{{< /button >}}

@@ -1,0 +1,23 @@
+{{- /* Menu bar: site host as the brand, the main menu, and a search button. Context: the page. */ -}}
+{{ $page := . }}
+{{ $host := (urls.Parse site.BaseURL).Host }}
+<header class="gl dp__bar">
+  <div class="dp__bar-in">
+    <a class="dp__brand" href="{{ site.Home.RelPermalink }}">{{ $host }}</a>
+    <div class="dp__bar-r">
+      <nav class="dp__nav" aria-label="Main">
+        {{ range site.Menus.main }}
+          {{ $entry := . }}
+          {{ $exact := $page.IsMenuCurrent "main" $entry }}
+          {{ $within := and (ne $entry.URL "/") (hasPrefix $page.RelPermalink $entry.URL) }}
+          <a href="{{ .URL }}"{{ if $exact }} aria-current="page"{{ else if $within }} aria-current="true"{{ end }}>{{ .Name }}</a>
+        {{ end }}
+      </nav>
+      {{ if site.Params.enableSearch | default false }}
+        <button id="search-button" type="button" class="dp__search" aria-label="{{ i18n "search.open_button_title" }}" title="{{ i18n "search.open_button_title" }}">
+          {{ partial "icon.html" "search" }}
+        </button>
+      {{ end }}
+    </div>
+  </div>
+</header>

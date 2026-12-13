@@ -1,6 +1,6 @@
 {{- /* Footer pill and the theme's footer menu (Tags, Categories). Also runs the theme's footer extras. */ -}}
 <footer id="site-footer" class="dp__foot print:hidden">
-  <p class="gl dp__pill">&copy; {{ now.Year }} {{ site.Home.Title }}. Built with Hugo and Blowfish. {{ partial "dock/credit.html" (dict "prefix" "dp") }}</p>
+  <p class="gl dp__pill">&copy; {{ now.Year }} {{ site.Home.Title }}. Built with Hugo and Blowfish.</p>
   {{ if .Site.Params.footer.showMenu | default true }}
     {{ with .Site.Menus.footer }}
       <nav class="dp__fnav" aria-label="Footer">
@@ -8,6 +8,7 @@
       </nav>
     {{ end }}
   {{ end }}
+  {{ partial "dock/credit.html" (dict "prefix" "dp") }}
   {{ if not .Site.Params.disableImageZoom | default true }}
     <script>
       mediumZoom(document.querySelectorAll("img:not(.nozoom)"), {

@@ -137,7 +137,8 @@
     </ul>
 
     <footer class="dock__foot">
-      <p class="gl dock__pill">© {{ now.Year }} {{ .Title }}. Built with Hugo and Blowfish. {{ partial "dock/credit.html" (dict "prefix" "dock") }}</p>
+      <p class="gl dock__pill">© {{ now.Year }} {{ .Title }}. Built with Hugo and Blowfish.</p>
+      {{ partial "dock/credit.html" (dict "prefix" "dock") }}
     </footer>
   </div>
 </div>

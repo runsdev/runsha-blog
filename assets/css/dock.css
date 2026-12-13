@@ -758,19 +758,21 @@ body:has(.dock__bg--night) {
   color: #454a54;
   font-size: 0.9375rem;
 }
-/* The wallpaper's credit (params.dock.credits) sits on its own line inside the
-   pill. A pill that holds one is a rounded box, so the wrapped lines stay
-   clear of its ends. */
+/* The wallpaper's credit (params.dock.credits) is a smaller pill on a row of
+   its own under the footer pills. Its corners are a little over half a line
+   tall, so it is a pill on one line and a rounded box when a narrow screen
+   wraps it. */
+.dock .dock__creditrow {
+  margin: 0.6rem 0 0;
+}
 .dock .dock__credit {
-  display: block;
-  margin-top: 0.15rem;
+  display: inline-block;
+  max-width: 100%;
+  border-radius: 1.1rem;
+  padding: 0.35rem 1rem;
+  color: #454a54;
   font-size: 0.8125rem;
   text-wrap: balance;
-}
-.dock .dock__pill:has(.dock__credit) {
-  max-width: 100%;
-  border-radius: 1.25rem;
-  padding: 0.65rem 1.3rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

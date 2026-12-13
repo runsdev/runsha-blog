@@ -1,11 +1,12 @@
-{{- /* The credit line for the wallpaper in use, from params.dock.credits. It goes
-       inside the footer pill and prints nothing when the wallpaper has no
-       credit. Call with (dict "prefix" "dock") on the homepage or
-       (dict "prefix" "dp") on every other page, as for dock/wallpaper.html. */ -}}
+{{- /* The credit line for the wallpaper in use, from params.dock.credits. It is a
+       small pill on a row of its own under the footer pills, and prints nothing
+       when the wallpaper has no credit. Call with (dict "prefix" "dock") on the
+       homepage or (dict "prefix" "dp") on every other page, as for
+       dock/wallpaper.html. */ -}}
 {{- $p := .prefix | default "dp" -}}
 {{- with site.Params.dock -}}
   {{- $name := .wallpaper | default "" -}}
   {{- with .credits -}}
-    {{- with index . $name }}<span class="{{ $p }}__credit">{{ . }}</span>{{ end -}}
+    {{- with index . $name }}<p class="{{ $p }}__creditrow"><span class="gl {{ $p }}__credit">{{ . }}</span></p>{{ end -}}
   {{- end -}}
 {{- end -}}
